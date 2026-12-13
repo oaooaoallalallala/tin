@@ -1,0 +1,4257 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Ôn Tập Tin Học 12 | THPT Phú Nhuận (Trang 106–123)</title>
+  <style>
+    :root {
+      --bg-page: #f4f6fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #f1f5f9;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --primary-border: #bfdbfe;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100vw;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding-bottom: 86px;
+    }
+
+    /* Inline code styling for HTML tags/snippets */
+    code.html-snippet {
+      display: inline;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.9em;
+      font-weight: 700;
+      color: #1e293b;
+      background-color: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 1px 5px;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .opt-btn.is-selected code.html-snippet {
+      background-color: #dbeafe;
+      border-color: #93c5fd;
+      color: #1e3a8a;
+    }
+    .opt-btn.is-correct code.html-snippet {
+      background-color: #d1fae5;
+      border-color: #6ee7b7;
+      color: #064e3b;
+    }
+    .opt-btn.is-wrong code.html-snippet {
+      background-color: #ffe4e6;
+      border-color: #fda4af;
+      color: #881337;
+    }
+
+    /* SVG Diagram Card */
+    .diagram-box {
+      margin: 10px 0 12px;
+      padding: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .diagram-box svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #1d4ed8 100%);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(30, 58, 138, 0.2);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-title-wrap {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .header-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #bfdbfe;
+    }
+
+    .header-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .header-title {
+      margin: 2px 0 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .timer-badge {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fde047;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 7px 10px;
+      border-radius: 10px;
+    }
+    .timer-badge.show {
+      display: inline-flex;
+    }
+
+    .btn-grid-trigger {
+      min-height: 40px;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-scroll {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 12px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex-shrink: 0;
+      min-height: 42px;
+      padding: 8px 13px;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      background: var(--bg-muted);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+    }
+    .tab-tag {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 800;
+    }
+    .tab-btn.active .tab-tag {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 14px 12px 24px;
+      flex: 1;
+    }
+
+    /* Control Card */
+    .control-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .control-top {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-muted);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      min-height: 44px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 8px;
+    }
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+    }
+
+    .util-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .util-btn {
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .util-btn.active-indigo {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    .util-btn.danger {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+    .util-btn.span-2 {
+      grid-column: span 2;
+    }
+    .util-btn.active-rose {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Filter Section */
+    .filter-section {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .save-indicator {
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-transform: none;
+      font-size: 11px;
+    }
+    .save-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .level-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-pill {
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      word-break: break-word;
+    }
+    .filter-pill.full-span {
+      grid-column: 1 / -1;
+      justify-content: center;
+      text-align: center;
+      font-weight: 700;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.22);
+    }
+    .filter-pill.level-pill {
+      justify-content: center;
+      text-align: center;
+      flex: 1 1 auto;
+    }
+    .filter-pill.level-pill.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+
+    .btn-toggle-filter {
+      min-height: 30px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: none;
+    }
+
+    /* Exam Banner */
+    .exam-banner {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      flex-direction: column;
+      gap: 10px;
+    }
+    .exam-banner.show {
+      display: flex;
+    }
+
+    .exam-banner-text {
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+
+    .btn-submit-exam {
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Score Summary Card */
+    .score-card {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+    }
+    .score-card.show {
+      display: block;
+    }
+
+    .score-tag {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .score-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .score-sub {
+      margin: 4px 0 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .stat-box.green {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: #065f46;
+    }
+    .stat-box.red {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: #9f1239;
+    }
+    .stat-box.blue {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: #1e40af;
+    }
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+    .stat-val {
+      font-size: 16px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .score-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Workspace Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .questions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .desktop-sidebar {
+      display: none;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 116px;
+    }
+    .q-card.card-correct {
+      border-color: #6ee7b7;
+    }
+    .q-card.card-wrong {
+      border-color: #fda4af;
+    }
+
+    .q-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-num {
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .badge-lesson {
+      background: var(--bg-muted);
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+    }
+
+    .badge-level {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+    .lvl-NB { background: #e0f2fe; color: #0369a1; }
+    .lvl-TH { background: #fef3c7; color: #b45309; }
+    .lvl-VD, .lvl-VDC { background: #f3e8ff; color: #7e22ce; }
+
+    .badge-status {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .st-correct { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .st-wrong { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+
+    .q-text {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 0 0 12px;
+      line-height: 1.55;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      text-align: left;
+      font-size: 14.5px;
+      line-height: 1.5;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .opt-btn:active {
+      transform: scale(0.995);
+    }
+    .opt-btn.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-btn.is-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: #064e3b;
+      font-weight: 600;
+    }
+    .opt-btn.is-wrong {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: #881337;
+    }
+
+    .opt-key {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-muted);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+    .opt-btn.is-selected .opt-key {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .opt-btn.is-correct .opt-key {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+    .opt-btn.is-wrong .opt-key {
+      background: var(--rose);
+      color: #ffffff;
+    }
+
+    .opt-content {
+      flex: 1;
+      min-width: 0;
+      word-break: break-word;
+    }
+
+    /* Explanation Box */
+    .explain-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+    .explain-box.exp-correct {
+      background: #f0fdf4;
+      border-left-color: var(--emerald);
+    }
+    .explain-box.exp-wrong {
+      background: #fff1f2;
+      border-left-color: var(--rose);
+    }
+    .explain-title {
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 3px;
+      display: block;
+    }
+
+    /* Part 2 True/False Card */
+    .passage-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid #6366f1;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 14.5px;
+      color: #1e293b;
+    }
+
+    .tf-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+    .tf-item:last-child {
+      margin-bottom: 0;
+    }
+    .tf-item.tf-correct {
+      border-color: var(--emerald-border);
+      background: #f0fdf4;
+    }
+    .tf-item.tf-wrong {
+      border-color: var(--rose-border);
+      background: #fff1f2;
+    }
+
+    .tf-statement {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .tf-btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .tf-choice {
+      min-height: 48px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tf-choice.selected-true, .tf-choice.selected-false {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .tf-choice.graded-correct {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+    .tf-choice.graded-wrong {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff;
+    }
+
+    /* Navigator Grid */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+    }
+
+    .nav-cell {
+      min-height: 42px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-cell.answered {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .nav-cell.correct {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+    .nav-cell.wrong {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #ffffff;
+    }
+
+    /* Sticky Bottom Bar (Mobile) */
+    .sticky-bottom {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .bottom-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.65fr 1fr;
+      gap: 8px;
+    }
+
+    .b-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 6px 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .b-btn.center {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+    .b-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .b-btn.submit {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    /* Bottom Sheet Drawer */
+    .drawer-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.52);
+    }
+    .drawer-overlay.show {
+      display: block;
+    }
+
+    .drawer-sheet {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #ffffff;
+      border-radius: 22px 22px 0 0;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.2);
+    }
+
+    .drawer-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-handle {
+      width: 38px;
+      height: 4px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      margin: 0 auto 10px;
+    }
+    .drawer-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-body {
+      padding: 14px 16px calc(18px + env(safe-area-inset-bottom));
+      overflow-y: auto;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-top: 8px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+    }
+    .legend-dot.ans { background: var(--primary); border-color: var(--primary); }
+    .legend-dot.ok { background: var(--emerald); border-color: var(--emerald); }
+    .legend-dot.err { background: var(--rose); border-color: var(--rose); }
+
+    /* Review Section (Tab 4) */
+    .review-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .review-wrap.show {
+      display: flex;
+    }
+
+    .review-hero {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .wrong-highlight-card {
+      border: 2px solid var(--rose);
+      background: var(--rose-soft);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .edited-card {
+      border: 1.5px solid var(--amber-border);
+      background: var(--amber-soft);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .edited-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .review-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-height: 520px;
+      overflow-y: auto;
+    }
+
+    table.rev-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    table.rev-table th {
+      background: var(--bg-muted);
+      color: var(--text-main);
+      font-weight: 800;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-strong);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    table.rev-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    table.rev-table tr.row-wrong {
+      background: #fff1f2;
+    }
+    table.rev-table tr.row-edited {
+      background: #fffbeb;
+    }
+
+    /* Modal & Toast */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 480px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .toast {
+      display: none;
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      background: rgba(15, 23, 42, 0.94);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 12px;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+    .toast.show {
+      display: block;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Desktop enhancements */
+    @media (min-width: 960px) {
+      body {
+        padding-bottom: 24px;
+      }
+      .sticky-bottom {
+        display: none;
+      }
+      .control-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .util-grid {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      .util-btn.span-2 {
+        grid-column: auto;
+      }
+      .workspace {
+        grid-template-columns: 1fr 300px;
+      }
+      .desktop-sidebar {
+        display: block;
+        position: sticky;
+        top: 118px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 14px;
+        box-shadow: var(--shadow-sm);
+      }
+      .exam-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* Mobile Display Enhancements (iPhone Safari / Messenger / Zalo WebView) */
+    @media (max-width: 640px) {
+      .header-inner {
+        padding: 8px 12px;
+      }
+      .header-title {
+        font-size: 14.5px;
+      }
+      .nav-scroll {
+        padding: 6px 10px;
+        gap: 6px;
+      }
+      .tab-btn {
+        min-height: 38px;
+        padding: 6px 11px;
+        font-size: 12.5px;
+      }
+      .main-container {
+        padding: 10px 10px 28px;
+      }
+      .q-card {
+        padding: 13px 12px;
+        border-radius: 14px;
+        scroll-margin-top: 104px;
+      }
+      .q-text {
+        font-size: 15px;
+        line-height: 1.55;
+      }
+      .opt-btn {
+        padding: 10px 11px;
+        font-size: 14.5px;
+        min-height: 46px;
+      }
+      .lesson-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    #questionsContainer {
+      min-height: 180px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-title-wrap">
+        <div class="header-badge-row">
+          <span class="header-pill">THPT Phú Nhuận</span>
+          <span>Full 16 Trang • 106–123</span>
+        </div>
+        <h1 class="header-title">Ôn tập Tin học 12 (Bài 3B – 11F)</h1>
+      </div>
+
+      <div class="header-actions">
+        <div id="timerBox" class="timer-badge" title="Thời gian làm bài thi thử">
+          <span>⏱</span>
+          <span id="timerDisplay">50:00</span>
+        </div>
+        <button type="button" class="btn-grid-trigger" onclick="openDrawer()">
+          <span>☰</span>
+          <span id="headerProgress">0/161</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 TABS -->
+    <nav class="nav-bar" role="tablist">
+      <div class="nav-scroll">
+        <button type="button" id="tab-part1" class="tab-btn active" onclick="switchTab('part1')">
+          Phần I: Trắc nghiệm (161 câu)
+        </button>
+        <button type="button" id="tab-part2" class="tab-btn" onclick="switchTab('part2')">
+          Phần II: Đúng / Sai (2 câu - 8 ý)
+        </button>
+        <button type="button" id="tab-full" class="tab-btn" onclick="switchTab('full')">
+          Đề tổng hợp (Full 163 câu)
+        </button>
+        <button type="button" id="tab-review" class="tab-btn" onclick="switchTab('review')">
+          Đối chiếu bài trên sách (168/169 ý)
+          <span class="tab-tag">1 sai • 8 sửa</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+
+    <!-- CONTROL BAR -->
+    <section id="controlBar" class="control-card">
+      <div class="control-top">
+        <div class="mode-switch">
+          <button type="button" id="mode-practice" class="mode-btn active" onclick="setMode('practice')">
+            ⚡ Luyện tập (Chấm ngay)
+          </button>
+          <button type="button" id="mode-exam" class="mode-btn" onclick="setMode('exam')">
+            ⏱️ Thi thử (Tính giờ)
+          </button>
+        </div>
+
+        <div class="util-grid">
+          <button type="button" id="btnShuffle" class="util-btn" onclick="toggleShuffle()">
+            <span>🔀 Đảo câu hỏi</span>
+          </button>
+          <button type="button" class="util-btn danger" onclick="confirmReset()">
+            <span>↺ Làm lại từ đầu</span>
+          </button>
+          <button type="button" id="btnOnlyWrong" class="util-btn span-2" onclick="toggleOnlyWrong()">
+            <span id="btnOnlyWrongText">🎯 Chỉ luyện câu làm sai</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- FILTERS (Part 1) -->
+      <div id="filterBar" class="filter-section">
+        <div class="filter-header">
+          <span>Chọn bài học (Trang 106–123):</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="save-indicator"><span class="save-dot"></span> Tự động lưu</span>
+            <button type="button" id="btnToggleFilter" class="btn-toggle-filter" onclick="toggleFilterCollapse()">
+              Thu gọn ▲
+            </button>
+          </div>
+        </div>
+
+        <div id="filterBodyWrap">
+          <div class="lesson-grid">
+            <button type="button" class="filter-pill lesson-pill full-span active" data-lesson="all" onclick="setLessonFilter('all')">
+              📚 Tất cả 8 bài (161 câu)
+            </button>
+            <button type="button" class="filter-pill lesson-pill" data-lesson="3B" onclick="setLessonFilter('3B')">
+              Bài 3B · Thiết bị mạng (20 câu)
+            </button>
+            <button type="button" class="filter-pill lesson-pill" data-lesson="4B" onclick="setLessonFilter('4B')">
+              Bài 4B · Giao thức mạng (18 câu)
+            </button>
+            <button type="button" class="filter-pill lesson-pill" data-lesson="6D" onclick="setLessonFilter('6D')">
+              Bài 6D · Giao tiếp mạng (21 câu)
+            </button>
+            <button type="button" class="filter-pill lesson-pill" data-lesson="7F" onclick="setLessonFilter('7F')">
+              Bài 7F · HTML &amp; Cấu trúc (20 câu)
+            </button>
+            <button type="button" class="filter-pill lesson-pill" data-lesson="8F" onclick="setLessonFilter('8F')">
+              Bài 8F · Định dạng văn bản (28 câu)
+            </button>
+            <button type="button" class="filter-pill lesson-pill" data-lesson="9F" onclick="setLessonFilter('9F')">
+              Bài 9F · Danh sách &amp; Bảng (24 câu)
+            </button>
+            <button type="button" class="filter-pill lesson-pill" data-lesson="10F" onclick="setLessonFilter('10F')">
+              Bài 10F · Tạo liên kết (15 câu)
+            </button>
+            <button type="button" class="filter-pill lesson-pill" data-lesson="11F" onclick="setLessonFilter('11F')">
+              Bài 11F · Đa phương tiện (15 câu)
+            </button>
+          </div>
+
+          <div class="filter-header" style="margin-top: 4px;">
+            <span>Lọc theo mức độ nhận thức:</span>
+          </div>
+          <div class="level-wrap">
+            <button type="button" class="filter-pill level-pill active" data-level="all" onclick="setLevelFilter('all')">Tất cả mức độ</button>
+            <button type="button" class="filter-pill level-pill" data-level="NB" onclick="setLevelFilter('NB')">Nhận biết (NB)</button>
+            <button type="button" class="filter-pill level-pill" data-level="TH" onclick="setLevelFilter('TH')">Thông hiểu (TH)</button>
+            <button type="button" class="filter-pill level-pill" data-level="VD" onclick="setLevelFilter('VD')">Vận dụng (VD)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXAM BANNER -->
+      <div id="examBanner" class="exam-banner">
+        <div id="examStatusText" class="exam-banner-text">
+          Đang ở chế độ <strong>Thi thử (50 phút)</strong>. Đáp án được ẩn cho đến khi bạn bấm Nộp bài.
+        </div>
+        <button type="button" id="btnSubmitExam" class="btn-submit-exam" onclick="submitExam()">
+          Nộp bài & Chấm điểm ✓
+        </button>
+      </div>
+    </section>
+
+    <!-- SCORE SUMMARY -->
+    <section id="scoreSummaryCard" class="score-card">
+      <span class="score-tag">Kết quả bài thi thử</span>
+      <h2 id="scoreHeadline" class="score-title">Tổng điểm: 0.00 / 10.00 điểm</h2>
+      <p id="scoreSubtext" class="score-sub">Thời gian hoàn thành: 00:00</p>
+      <div id="scoreBreakdownGrid" class="score-grid"></div>
+      <div id="lessonBreakdownWrap" style="margin-bottom:12px;"></div>
+      <div class="score-actions">
+        <button type="button" class="util-btn active-rose" onclick="practiceCurrentWrong()">Luyện lại các câu sai</button>
+        <button type="button" class="util-btn" onclick="resetCurrentQuiz()">Làm lại đề này</button>
+      </div>
+    </section>
+
+    <!-- QUIZ WORKSPACE -->
+    <div id="quizWorkspace" class="workspace">
+      <div id="questionsContainer" class="questions-col"></div>
+
+      <!-- Desktop Sidebar Navigator -->
+      <aside class="desktop-sidebar">
+        <div style="font-weight: 800; font-size: 14px; margin-bottom: 6px;">Lưới câu hỏi</div>
+        <div class="legend-row" style="margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);">
+          <span class="legend-item"><i class="legend-dot"></i> Chưa làm</span>
+          <span class="legend-item"><i class="legend-dot ans"></i> Đã chọn</span>
+          <span class="legend-item"><i class="legend-dot ok"></i> Đúng</span>
+          <span class="legend-item"><i class="legend-dot err"></i> Sai</span>
+        </div>
+        <div id="desktopNavBody" style="max-height: 62vh; overflow-y: auto;"></div>
+      </aside>
+    </div>
+
+    <!-- TAB 4: REVIEW BOOK ANSWERS (168/169) -->
+    <section id="reviewSection" class="review-wrap">
+      <div class="review-hero">
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+          <span class="badge-status st-correct">ĐẠT 168 / 169 Ý — 99.4%</span>
+          <span class="badge-lesson">Full 16 Trang • 106–123</span>
+        </div>
+        <h2 style="margin:0 0 6px; font-size:18px; font-weight:800;">Đối chiếu bài làm trên 16 trang sách (Bài 3B – Bài 11F)</h2>
+        <p style="margin:0 0 12px; font-size:13.5px; color:var(--text-sub);">
+          Trong tổng số <strong>161 câu Phần I</strong> và <strong>8 ý Phần II</strong> (169 ý), bài làm trên sách đạt chính xác <strong>168/169 ý</strong>: chỉ có <strong>1 câu khoanh nhầm</strong> (Bài 6D – NB – Câu 4) và <strong>8 câu từng khoanh nhầm rồi gạch sửa lại đúng</strong>.
+        </p>
+
+        <button type="button" class="util-btn active-rose" style="width:100%; margin-bottom:14px;" onclick="practiceBookNoteQuestions()">
+          ⚡ Luyện lại 9 câu cần lưu ý (1 câu sai + 8 câu từng sửa)
+        </button>
+
+        <!-- 1 CÂU SAI DUY NHẤT -->
+        <div id="wrongBookCard"></div>
+
+        <!-- 8 CÂU TỪNG SỬA TRÊN SÁCH -->
+        <div id="editedQuestionsList"></div>
+      </div>
+
+      <div class="review-hero">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0; font-size:16px; font-weight:800;">Bảng đối chiếu toàn bộ 163 câu (169 ý)</h3>
+            <p style="margin:2px 0 0; font-size:12px; color:var(--text-muted);">Chạm vào bất kỳ dòng nào để xem đề bài và giải thích chi tiết</p>
+          </div>
+          <label style="display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; background:var(--bg-muted); padding:7px 11px; border-radius:10px; cursor:pointer;">
+            <input type="checkbox" id="chkOnlyFlagged" onchange="renderReviewTables()" style="width:16px; height:16px;" />
+            <span>Chỉ hiện 9 câu sai/từng sửa</span>
+          </label>
+        </div>
+
+        <div class="review-table-wrap">
+          <table class="rev-table">
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Bài / Mức</th>
+                <th>Trên sách</th>
+                <th>Chuẩn</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="reviewTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- STICKY BOTTOM BAR (MOBILE) -->
+  <div id="mobileStickyBar" class="sticky-bottom">
+    <div class="bottom-inner">
+      <button type="button" class="b-btn" onclick="navigatePrev()">← Trước</button>
+      <button type="button" class="b-btn center" onclick="openDrawer()">
+        <span id="bottomBarLabel">Bảng câu (0/161)</span>
+      </button>
+      <button type="button" id="bottomBarNextBtn" class="b-btn primary" onclick="navigateNext()">
+        <span id="bottomBarNextText">Tiếp →</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET DRAWER -->
+  <div id="drawerOverlay" class="drawer-overlay" onclick="closeDrawer()">
+    <div class="drawer-sheet" onclick="event.stopPropagation()">
+      <div class="drawer-head">
+        <div class="drawer-handle"></div>
+        <div class="drawer-title-row">
+          <strong style="font-size:15px;">Lưới câu hỏi & Tiến độ</strong>
+          <button type="button" class="util-btn" style="min-height:36px; padding:4px 12px;" onclick="closeDrawer()">Đóng ✕</button>
+        </div>
+        <div class="legend-row">
+          <span class="legend-item"><i class="legend-dot"></i> Chưa làm</span>
+          <span class="legend-item"><i class="legend-dot ans"></i> Đã chọn</span>
+          <span class="legend-item"><i class="legend-dot ok"></i> Đúng</span>
+          <span class="legend-item"><i class="legend-dot err"></i> Sai</span>
+        </div>
+      </div>
+      <div id="mobileNavBody" class="drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div id="customModal" class="modal-overlay" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:10px;">
+        <h3 id="modalTitle" style="margin:0; font-size:16px; font-weight:800;">Thông báo</h3>
+        <button type="button" class="util-btn" style="min-height:34px; padding:2px 10px;" onclick="closeModal()">✕</button>
+      </div>
+      <div id="modalBody" style="font-size:14px; color:var(--text-sub); line-height:1.55; margin-bottom:16px;"></div>
+      <div id="modalActions" style="display:flex; justify-content:flex-end; gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastBox" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. SAFE STORAGE (CHỐNG LỖI SECURITYERROR TRÊN MESSENGER IPHONE WKWEBVIEW)
+    // =========================================================================
+    const ramStorage = {};
+    const safeStorage = {
+      getItem(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch (e) {
+          return Object.prototype.hasOwnProperty.call(ramStorage, key) ? ramStorage[key] : null;
+        }
+      },
+      setItem(key, val) {
+        ramStorage[key] = String(val);
+        try {
+          window.localStorage.setItem(key, String(val));
+        } catch (e) {
+          // Fallback silently to RAM on restricted iOS WebView
+        }
+      },
+      removeItem(key) {
+        delete ramStorage[key];
+        try {
+          window.localStorage.removeItem(key);
+        } catch (e) {
+          // Fallback silently
+        }
+      }
+    };
+
+    // =========================================================================
+    // 2. ESCAPE HTML & ĐỊNH DẠNG THẺ MÃ HTML BẰNG <code class="html-snippet">
+    // =========================================================================
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatRichHTML(rawText) {
+      let escaped = escapeHTML(rawText);
+
+      // Bọc các thẻ HTML hoặc cặp thẻ mở/đóng (ví dụ <html>, <!DOCTYPE html>, <!-- chú thích -->, <iframe ...></iframe>)
+      escaped = escaped.replace(
+        /(&lt;[a-zA-Z!/][^&]*?&gt;(?:[^&]*?&lt;\/[a-zA-Z0-9]+&gt;)?)/g,
+        '<code class="html-snippet">$1</code>'
+      );
+
+      // Bọc các cú pháp thuộc tính CSS/HTML đứng độc lập
+      escaped = escaped.replace(
+        /\b(style=&quot;[^&]+?&quot;|tên_thuộc_tính=&quot;giá trị&quot;|id=&quot;lienhe&quot;|width=&quot;600&quot;|text-decoration:underline|text-align:center|list-style-type|font-family|font-style|font-size|font-type|cellspacing|cellpadding|colspan|rowspan)\b/g,
+        function(match, p1, offset, fullStr) {
+          const before = fullStr.slice(0, offset);
+          const openCount = (before.match(/<code class="html-snippet">/g) || []).length;
+          const closeCount = (before.match(/<\/code>/g) || []).length;
+          if (openCount > closeCount) return match;
+          return '<code class="html-snippet">' + match + '</code>';
+        }
+      );
+
+      return escaped;
+    }
+
+    // =========================================================================
+    // 3. SƠ ĐỒ MẠNG SVG NỘI TUYẾN CHO 3 CÂU HỎI BÀI 3B (X, Y, Z)
+    // =========================================================================
+    function getNetworkDiagramSVG(labelChar) {
+      const box1Text = labelChar === 'Z' ? 'Z' : 'Modem';
+      const box2Text = labelChar === 'Y' ? 'Y' : 'Router';
+      const box3Text = 'Switch';
+      const box4Text = labelChar === 'X' ? 'X' : 'Access Point';
+
+      const highlightStyle = (char) => labelChar === char
+        ? 'fill="#fef08a" stroke="#d97706" stroke-width="2.5"'
+        : 'fill="#ffffff" stroke="#334155" stroke-width="1.6"';
+
+      return `
+        <div class="diagram-box">
+          <svg viewBox="0 0 460 195" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ mạng thiết bị ${labelChar}">
+            <!-- Internet Cloud -->
+            <ellipse cx="62" cy="30" rx="44" ry="18" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+            <text x="62" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">Internet</text>
+            <line x1="62" y1="48" x2="62" y2="70" stroke="#475569" stroke-width="1.8"/>
+
+            <!-- Box 1: Modem / Z -->
+            <rect x="24" y="70" width="76" height="36" rx="6" ${highlightStyle('Z')}/>
+            <text x="62" y="93" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${box1Text}</text>
+            <line x1="100" y1="88" x2="128" y2="88" stroke="#475569" stroke-width="1.8"/>
+
+            <!-- Box 2: Router / Y -->
+            <rect x="128" y="70" width="76" height="36" rx="6" ${highlightStyle('Y')}/>
+            <text x="166" y="93" text-anchor="middle" font-size="13" font-weight="800" fill="#0f172a">${box2Text}</text>
+            <line x1="204" y1="88" x2="232" y2="88" stroke="#475569" stroke-width="1.8"/>
+
+            <!-- Box 3: Switch -->
+            <rect x="232" y="70" width="76" height="36" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+            <text x="270" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">${box3Text}</text>
+            <line x1="308" y1="88" x2="338" y2="88" stroke="#475569" stroke-width="1.8"/>
+
+            <!-- Box 4: Access Point / X -->
+            <rect x="338" y="70" width="96" height="36" rx="6" ${highlightStyle('X')}/>
+            <line x1="364" y1="70" x2="360" y2="54" stroke="#334155" stroke-width="2"/>
+            <line x1="408" y1="70" x2="412" y2="54" stroke="#334155" stroke-width="2"/>
+            <text x="386" y="93" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f172a">${box4Text}</text>
+
+            <!-- Wired PCs under Switch -->
+            <line x1="270" y1="106" x2="270" y2="128" stroke="#475569" stroke-width="1.6"/>
+            <line x1="190" y1="128" x2="325" y2="128" stroke="#475569" stroke-width="1.6"/>
+            <line x1="190" y1="128" x2="190" y2="144" stroke="#475569" stroke-width="1.6"/>
+            <line x1="258" y1="128" x2="258" y2="144" stroke="#475569" stroke-width="1.6"/>
+            <line x1="325" y1="128" x2="325" y2="144" stroke="#475569" stroke-width="1.6"/>
+
+            <rect x="172" y="144" width="36" height="24" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+            <rect x="167" y="170" width="46" height="6" rx="2" fill="#64748b"/>
+
+            <rect x="240" y="144" width="36" height="24" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+            <rect x="235" y="170" width="46" height="6" rx="2" fill="#64748b"/>
+
+            <rect x="307" y="144" width="36" height="24" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>
+            <rect x="302" y="170" width="46" height="6" rx="2" fill="#64748b"/>
+
+            <!-- Wireless Devices -->
+            <path d="M 380 120 Q 386 113 392 120" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+            <path d="M 375 126 Q 386 116 397 126" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+            <rect x="372" y="136" width="28" height="40" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="386" y="160" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e3a8a">Wi-Fi</text>
+          </svg>
+          <div class="diagram-caption">Sơ đồ kết nối mạng Internet → Thiết bị Z → Thiết bị Y → Switch → Thiết bị X</div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. DỮ LIỆU ĐẦY ĐỦ 161 CÂU PHẦN I (8 BÀI: 3B, 4B, 6D, 7F, 8F, 9F, 10F, 11F)
+    // =========================================================================
+    const PART1_QUESTIONS = [
+      // ==================== BÀI 3B: MỘT SỐ THIẾT BỊ MẠNG THÔNG DỤNG (20 CÂU) ====================
+      {
+        id: 1, lesson: "3B", lessonLabel: "Bài 3B", level: "NB", qNum: "Câu 1",
+        question: "Thiết bị nào sau đây giúp kết nối các thiết bị tạo thành mạng hình sao?",
+        options: { A: "Laptop", B: "Modem", C: "Switch", D: "Máy chủ" },
+        ans: "C",
+        explanation: "Switch (bộ chuyển mạch) là thiết bị trung tâm kết nối các máy tính/thiết bị theo mô hình mạng hình sao (Star)."
+      },
+      {
+        id: 2, lesson: "3B", lessonLabel: "Bài 3B", level: "NB", qNum: "Câu 2",
+        question: "Ngoài chức năng kết nối không dây, thiết bị Access point còn có thêm chức năng nào sau đây:",
+        options: { A: "mở rộng băng thông Internet", B: "điều chế", C: "giải điều chế", D: "định tuyến trong mạng không dây" },
+        ans: "D",
+        explanation: "Access Point (điểm truy cập không dây) cung cấp kết nối Wi-Fi và thực hiện định tuyến dữ liệu trong phạm vi mạng không dây."
+      },
+      {
+        id: 3, lesson: "3B", lessonLabel: "Bài 3B", level: "NB", qNum: "Câu 3",
+        question: "Để tăng phạm vi phủ sóng của mạng Wi-Fi trong một tòa nhà, cần sử dụng thiết bị nào sau đây?",
+        options: { A: "Router.", B: "Switch.", C: "Access point.", D: "Hub." },
+        ans: "C",
+        explanation: "Lắp đặt thêm các Access Point (điểm truy cập không dây) giúp mở rộng vùng phủ sóng Wi-Fi cho các tầng hoặc phòng trong tòa nhà."
+      },
+      {
+        id: 4, lesson: "3B", lessonLabel: "Bài 3B", level: "NB", qNum: "Câu 4",
+        diagram: "X",
+        question: "Phương án nào cho bên dưới hình sau chỉ ra đúng tên của thiết bị mạng được kí hiệu “X” ở trong hình?",
+        options: { A: "Router", B: "Modem.", C: "Switch.", D: "Access Point." },
+        ans: "D",
+        explanation: "Thiết bị X có ăng-ten phát sóng không dây kết nối với điện thoại, laptop qua Wi-Fi nên X là Access Point."
+      },
+      {
+        id: 5, lesson: "3B", lessonLabel: "Bài 3B", level: "NB", qNum: "Câu 5",
+        question: "Bộ định tuyến là thiết bị nào sau đây?",
+        options: { A: "Router", B: "WAP", C: "Modem", D: "Switch" },
+        ans: "A",
+        explanation: "Router tiếng Việt là Bộ định tuyến, dùng để kết nối các mạng khác nhau và dẫn đường truyền gói tin."
+      },
+      {
+        id: 6, lesson: "3B", lessonLabel: "Bài 3B", level: "NB", qNum: "Câu 6",
+        question: "Phát biểu nào sau đây là đúng về Router?",
+        options: {
+          A: "Chỉ hoạt động trong mạng nội bộ (LAN)",
+          B: "Kết nối các mạng khác nhau và định tuyến đường truyền giữa chúng.",
+          C: "Chỉ hỗ trợ kết nối không dây.",
+          D: "Không cần cấu hoạt động."
+        },
+        ans: "B",
+        explanation: "Chức năng cốt lõi của Router là kết nối các mạng LAN/WAN khác nhau và chọn đường đi tối ưu cho gói dữ liệu."
+      },
+      {
+        id: 7, lesson: "3B", lessonLabel: "Bài 3B", level: "NB", qNum: "Câu 7",
+        question: "Modem là thiết bị có khả năng nào sau đây?",
+        options: {
+          A: "Định tuyến dữ liệu từ thiết bị gửi tới thiết bị nhận",
+          B: "Chuyển đổi từ tín hiệu tương tự sang dữ liệu số và ngược lại",
+          C: "Quản lí truy cập người dùng trong mạng",
+          D: "Chuyển tiếp dữ liệu giữa các mạng LAN"
+        },
+        ans: "B",
+        explanation: "Modem (Modulator and Demodulator) thực hiện điều chế tín hiệu số thành tín hiệu tương tự để truyền đi và giải điều chế ngược lại."
+      },
+      {
+        id: 8, lesson: "3B", lessonLabel: "Bài 3B", level: "TH", qNum: "Câu 1",
+        question: "Thiết bị Switch KHÔNG có khả năng nào sau đây?",
+        options: {
+          A: "Kết nối các thiết bị với nhau theo mô hình mạng hình sao",
+          B: "Kết nối các thiết bị không dây vào mạng. Cho phép kết nối nhiều thiết bị vào mạng",
+          C: "Chuyển tiếp dữ liệu giữa các thiết bị mạng có dây",
+          D: "Kết nối các máy tính trong cùng mạng LAN"
+        },
+        ans: "B",
+        explanation: "Switch chỉ kết nối các thiết bị bằng cáp mạng có dây; việc kết nối không dây thuộc về Access Point."
+      },
+      {
+        id: 9, lesson: "3B", lessonLabel: "Bài 3B", level: "TH", qNum: "Câu 2",
+        question: "Phát biểu nào sau đây là sai về Hub?",
+        options: {
+          A: "Hub có chi phí rẻ hơn Switch.",
+          B: "Hub phát tín hiệu đến tất cả các cổng trong mạng.",
+          C: "Hub phù hợp với mạng nhỏ, ít thiết bị.",
+          D: "Hub cho phép truyền tín hiệu thông minh từ máy gửi đến đúng máy nhận."
+        },
+        ans: "D",
+        explanation: "Truyền dữ liệu thông minh đến đúng cổng máy nhận là ưu điểm của Switch; Hub chỉ phát quảng bá ra mọi cổng nên dễ xung đột."
+      },
+      {
+        id: 10, lesson: "3B", lessonLabel: "Bài 3B", level: "TH", qNum: "Câu 3",
+        question: "Trong văn phòng của một doanh nghiệp gồm 50 thiết bị khác nhau bao gồm máy tính để bàn, máy in, server. Các nhân viên cần truyền tải một lượng rất lớn dữ liệu qua lại với nhau liên tục trong mạng. Thiết bị nào sau đây là phù hợp nhất để các thiết bị nối kết với nhau qua mạng trong tình huống trên?",
+        options: { A: "Switch.", B: "Hub.", C: "Router.", D: "Modem." },
+        ans: "A",
+        explanation: "Với 50 thiết bị truyền dữ liệu lớn liên tục trong nội bộ, Switch thiết lập kênh truyền riêng giữa từng cặp cổng nên đạt tốc độ cao và không xung đột."
+      },
+      {
+        id: 11, lesson: "3B", lessonLabel: "Bài 3B", level: "TH", qNum: "Câu 4",
+        question: "Mệnh đề nào sau đây là sai khi nói về việc kết nối máy tính với Access Point?",
+        options: {
+          A: "Tất cả Access Point khi truy cập cần có mật khẩu.",
+          B: "Access Point có thể cùng lúc kết nối Internet cho nhiều máy tính cùng lúc.",
+          C: "Máy tính có thể kết nối với Access Point bằng cáp Ethernet hoặc Wi-Fi.",
+          D: "Access Point cần được kết nối với Router hoặc Modem để cung cấp truy cập Internet."
+        },
+        ans: "A",
+        explanation: "Nhiều điểm phát Wi-Fi công cộng (quán cà phê, sân bay...) cấu hình Access Point mở (Open) không yêu cầu mật khẩu."
+      },
+      {
+        id: 12, lesson: "3B", lessonLabel: "Bài 3B", level: "TH", qNum: "Câu 5",
+        question: "Mô tả nào dưới đây về thiết bị Access Point là đúng?",
+        options: {
+          A: "Access Point là thiết bị kết nối trung tâm của mạng có dây, tương tự như Switch của mạng không dây.",
+          B: "Access Point là thiết bị mà mạng LAN bắt buộc phải có.",
+          C: "Access Point có chức năng tương tự như Switch, hai thiết bị này có thể thay thế vai trò của nhau trong mạng.",
+          D: "Thông thường để phủ sóng Wi-Fi cho một toà nhà nhiều tầng thì cần lắp đặt nhiều Access Point."
+        },
+        ans: "D",
+        explanation: "Sóng Wi-Fi suy giảm qua tường và sàn bê tông nên tòa nhà nhiều tầng cần nhiều Access Point ở các tầng."
+      },
+      {
+        id: 13, lesson: "3B", lessonLabel: "Bài 3B", level: "TH", qNum: "Câu 6",
+        question: "Phát biểu nào sau đây là đúng về Router?",
+        options: {
+          A: "Router chỉ hoạt động trong mạng nội bộ (LAN).",
+          B: "Router kết nối các mạng khác nhau và định tuyến gói dữ liệu giữa chúng.",
+          C: "Router chỉ hỗ trợ kết nối không dây.",
+          D: "Router không cần cấu hình để hoạt động."
+        },
+        ans: "B",
+        explanation: "Router đóng vai trò cổng nối giữa các mạng khác nhau và định tuyến gói tin IP."
+      },
+      {
+        id: 14, lesson: "3B", lessonLabel: "Bài 3B", level: "TH", qNum: "Câu 7",
+        question: "Trong một mạng LAN, vai trò của thiết bị router là gì?",
+        options: {
+          A: "Kết nối các máy tính trong mạng LAN với nhau.",
+          B: "Quản lý kết nối Internet cho các máy tính trong mạng LAN.",
+          C: "Chia sẻ các tệp tin giữa các máy tính trong mạng LAN.",
+          D: "Phân phối tín hiệu Wi-Fi cho các máy tính trong mạng LAN."
+        },
+        ans: "B",
+        explanation: "Router làm cổng ra (Default Gateway) quản lý kết nối và định tuyến dữ liệu giữa mạng LAN nội bộ với Internet."
+      },
+      {
+        id: 15, lesson: "3B", lessonLabel: "Bài 3B", level: "VD", qNum: "Câu 1",
+        question: "Trong một mạng LAN, nếu bạn muốn kết nối các máy tính từ các phòng khác nhau trong một tòa nhà, thiết bị mạng nào dưới đây sẽ được sử dụng?",
+        options: { A: "Switch.", B: "Router.", C: "Modem.", D: "Access point." },
+        ans: "A",
+        explanation: "Switch dùng để nối kết tập trung các máy tính trong cùng một mạng LAN nội bộ giữa các phòng."
+      },
+      {
+        id: 16, lesson: "3B", lessonLabel: "Bài 3B", level: "VD", qNum: "Câu 2",
+        question: "Phòng máy tính trường em có 20 thiết bị được đánh số từ 1 đến 20 cần truyền và chia sẻ dữ liệu với nhau thông qua cáp mạng. Cách thực hiện kết nối nào sau đây là phù hợp nhất để có thể thực hiện được yêu cầu trên?",
+        options: {
+          A: "Kết nối dây mạng giữa máy 1 và máy 2, máy 3 và máy 4, máy 5 và máy 6, ..., máy 19 và máy 20.",
+          B: "Kết nối tất cả các máy vào một Switch.",
+          C: "Kết nối tất cả các máy vào một Modem.",
+          D: "Kết nối dây mạng giữa máy 1 và máy 2, máy 2 và máy 3, máy 3 và máy 4,..., máy 18 và máy 19, máy 19 và máy 20."
+        },
+        ans: "B",
+        explanation: "Kết nối 20 máy tính qua cáp mạng vào một Switch 24 cổng theo mô hình hình sao giúp cả 20 máy giao tiếp thông suốt."
+      },
+      {
+        id: 17, lesson: "3B", lessonLabel: "Bài 3B", level: "VD", qNum: "Câu 3",
+        diagram: "Y",
+        question: "Phương án nào cho bên dưới hình sau chỉ ra đúng tên của thiết bị mạng được kí hiệu “Y” ở trong hình?",
+        options: { A: "Router.", B: "Modem.", C: "Switch.", D: "Access Point." },
+        ans: "A",
+        explanation: "Thiết bị Y nằm giữa Modem (kết nối Internet) và Switch (mạng nội bộ) để định tuyến dữ liệu ra/vào Internet nên Y là Router."
+      },
+      {
+        id: 18, lesson: "3B", lessonLabel: "Bài 3B", level: "VD", qNum: "Câu 4",
+        diagram: "Z",
+        question: "Phương án nào cho bên dưới hình sau chỉ ra đúng tên của thiết bị mạng được kí hiệu “Z” ở trong hình?",
+        options: { A: "Router.", B: "Modem.", C: "Switch.", D: "Access Point." },
+        ans: "B",
+        bookNote: "Sách khoanh nhầm C (Switch) rồi gạch sửa lại đúng B (Modem)",
+        editedOnBook: true,
+        explanation: "Thiết bị Z nối trực tiếp với đường truyền Internet bên ngoài để chuyển đổi tín hiệu nên Z là Modem."
+      },
+      {
+        id: 19, lesson: "3B", lessonLabel: "Bài 3B", level: "VD", qNum: "Câu 5",
+        question: "Trong một tòa nhà văn phòng có hai mạng LAN riêng biệt, mỗi mạng dùng một dải IP/subnet khác nhau. Để các máy tính của hai mạng này có thể giao tiếp với nhau mà vẫn giữ nguyên dải địa chỉ riêng của từng mạng, bạn cần sử dụng thiết bị nào dưới đây?",
+        options: { A: "Switch", B: "Router", C: "Modem", D: "Hub" },
+        ans: "B",
+        explanation: "Chỉ có Router mới có khả năng định tuyến gói tin giữa hai mạng con (subnet) khác dải địa chỉ IP."
+      },
+      {
+        id: 20, lesson: "3B", lessonLabel: "Bài 3B", level: "VD", qNum: "Câu 6",
+        question: "Công ty ABC có hai đường truyền Internet của hai nhà cung cấp khác nhau (ISP1 và ISP2). Quản trị mạng muốn cấu hình chính sách: Máy tính của phòng Kế toán truy cập Internet qua ISP1; Máy tính của phòng Thiết kế truy cập Internet qua ISP2; Khi một đường truyền gặp sự cố, toàn bộ lưu lượng tự động chuyển sang đường còn lại. Thiết bị nào dưới đây phải được triển khai để thực hiện yêu cầu trên?",
+        options: { A: "Switch", B: "Router", C: "Modem", D: "Hub" },
+        ans: "B",
+        explanation: "Router hỗ trợ định tuyến theo chính sách (Policy-Based Routing) và cân bằng tải/dự phòng giữa hai đường truyền ISP."
+      },
+
+      // ==================== BÀI 4B: GIAO THỨC MẠNG (18 CÂU) ====================
+      {
+        id: 21, lesson: "4B", lessonLabel: "Bài 4B", level: "NB", qNum: "Câu 1",
+        question: "Giao thức mạng là gì?",
+        options: {
+          A: "Phần mềm giúp máy tính kết nối với Internet.",
+          B: "Tập hợp các quy tắc và quy định về cách thức giao tiếp để truyền dữ liệu giữa các thiết bị trong mạng.",
+          C: "Loại cáp mạng được sử dụng để kết nối các thiết bị trong mạng.",
+          D: "Thiết bị được sử dụng để kết nối các thiết bị trong mạng."
+        },
+        ans: "B",
+        explanation: "Giao thức mạng (Network Protocol) là bộ quy tắc chuẩn hóa cách đóng gói, định địa chỉ, truyền và nhận dữ liệu giữa các thiết bị."
+      },
+      {
+        id: 22, lesson: "4B", lessonLabel: "Bài 4B", level: "NB", qNum: "Câu 2",
+        question: "Giao thức mạng quy định cách thức truyền Siêu văn bản (HyperText) có tên nào sau đây?",
+        options: { A: "HTTP (hay HTTPS).", B: "TCP.", C: "SMTP.", D: "IP." },
+        ans: "A",
+        explanation: "HTTP (HyperText Transfer Protocol) và phiên bản bảo mật HTTPS dùng để truyền tải các trang siêu văn bản web."
+      },
+      {
+        id: 23, lesson: "4B", lessonLabel: "Bài 4B", level: "NB", qNum: "Câu 3",
+        question: "Giao thức nào sau đây được sử dụng để truyền tải thư điện tử?",
+        options: { A: "HTTP", B: "FTP", C: "SMTP", D: "POP3" },
+        ans: "C",
+        explanation: "SMTP (Simple Mail Transfer Protocol) là giao thức chuẩn dùng để gửi/truyền tải thư điện tử giữa các máy chủ mail."
+      },
+      {
+        id: 24, lesson: "4B", lessonLabel: "Bài 4B", level: "NB", qNum: "Câu 4",
+        question: "Quản lí và chuyển đổi tên miền thành địa chỉ IP tương ứng là chức năng của hệ thống nào sau đây?",
+        options: { A: "DHCP", B: "DNS", C: "SND", D: "HTTP" },
+        ans: "B",
+        explanation: "DNS (Domain Name System) phân giải tên miền dễ nhớ (như google.com) thành địa chỉ IP số."
+      },
+      {
+        id: 25, lesson: "4B", lessonLabel: "Bài 4B", level: "NB", qNum: "Câu 5",
+        question: "Phương án nào sau đây nêu đúng tên một giao thức mạng có những đặc điểm sau: là một phần của bộ giao thức chính của Internet, có nhiệm vụ truyền các gói tin một cách tin cậy theo đúng thứ tự, kiểm tra lỗi và điều chỉnh tốc độ truyền?",
+        options: { A: "HTTP.", B: "SMTP.", C: "TCP.", D: "IP." },
+        ans: "C",
+        explanation: "TCP (Transmission Control Protocol) đảm bảo truyền dữ liệu tin cậy, đúng thứ tự, kiểm tra lỗi và kiểm soát luồng."
+      },
+      {
+        id: 26, lesson: "4B", lessonLabel: "Bài 4B", level: "NB", qNum: "Câu 6",
+        question: "Nội dung nào sau đây KHÔNG phải là giao thức mạng hoạt động trên thiết bị gửi?",
+        options: { A: "Đóng gói dữ liệu", B: "Xác định địa chỉ IP", C: "Giải nén dữ liệu", D: "Truyền gói dữ liệu" },
+        ans: "C",
+        explanation: "Thiết bị gửi thực hiện đóng gói dữ liệu; việc mở gói/giải nén dữ liệu diễn ra ở thiết bị nhận."
+      },
+      {
+        id: 27, lesson: "4B", lessonLabel: "Bài 4B", level: "NB", qNum: "Câu 7",
+        question: "Nội dung nào sau đây là giao thức mạng hoạt động trên cả thiết bị gửi và thiết bị nhận?",
+        options: { A: "Đóng gói dữ liệu", B: "Giải nén dữ liệu", C: "Tiếp nhận gói dữ liệu", D: "Kiểm tra lỗi và đảm bảo độ tin cậy" },
+        ans: "D",
+        explanation: "Cả bên gửi và bên nhận đều phối hợp kiểm tra lỗi (checksum, ACK) để đảm bảo gói tin truyền nhận chính xác."
+      },
+      {
+        id: 28, lesson: "4B", lessonLabel: "Bài 4B", level: "NB", qNum: "Câu 8",
+        question: "Phát biểu nào sau đây là đúng về giao thức FTP?",
+        options: {
+          A: "Là giao thức để truyền tải tệp tin giữa máy tính và máy chủ.",
+          B: "Là giao thức để duyệt web.",
+          C: "Là giao thức để gửi email.",
+          D: "Là giao thức để chia sẻ dữ liệu giữa các máy tính trong cùng mạng LAN."
+        },
+        ans: "A",
+        explanation: "FTP (File Transfer Protocol) chuyên dùng để tải lên (upload) và tải xuống (download) tệp tin giữa máy khách và máy chủ."
+      },
+      {
+        id: 29, lesson: "4B", lessonLabel: "Bài 4B", level: "NB", qNum: "Câu 9",
+        question: "Phương án nào sau đây nêu đúng tên một giao thức mạng có nhiệm vụ định danh gói tin bằng cách gắn địa chỉ IP của trạm gửi và trạm nhận, sau đó xác định tuyến đường tốt nhất cho gói tin?",
+        options: { A: "HTTP.", B: "SMTP.", C: "TCP.", D: "IP." },
+        ans: "D",
+        explanation: "Giao thức IP (Internet Protocol) gắn địa chỉ IP nguồn/đích vào phần đầu gói tin và định tuyến gói tin qua mạng."
+      },
+      {
+        id: 30, lesson: "4B", lessonLabel: "Bài 4B", level: "NB", qNum: "Câu 10",
+        question: "Mục đích chính của việc sử dụng địa chỉ IP là gì?",
+        options: {
+          A: "Đặt tên cho các thiết bị trên mạng.",
+          B: "Xác định vị trí của một thiết bị trên mạng.",
+          C: "Mã hóa dữ liệu truyền đi.",
+          D: "Kiểm soát lưu lượng truy cập."
+        },
+        ans: "B",
+        explanation: "Địa chỉ IP định danh duy nhất và xác định vị trí logic của từng thiết bị trong mạng để gửi đúng đích."
+      },
+      {
+        id: 31, lesson: "4B", lessonLabel: "Bài 4B", level: "NB", qNum: "Câu 11",
+        question: "Chức năng của giao thức IP là gì?",
+        options: {
+          A: "Định danh và định tuyến các gói dữ liệu trong mạng.",
+          B: "Quản lí việc truyền dữ liệu theo từng ứng dụng trong mạng.",
+          C: "Đảm bảo truyền tải dữ liệu đúng thứ tự trong mạng.",
+          D: "Truyền tải và trao đổi thông tin giữa máy chủ web và trình duyệt web."
+        },
+        ans: "A",
+        explanation: "IP chịu trách nhiệm định danh (đánh địa chỉ IP) và định tuyến gói tin từ mạng nguồn đến mạng đích."
+      },
+      {
+        id: 32, lesson: "4B", lessonLabel: "Bài 4B", level: "TH", qNum: "Câu 1",
+        question: "Phát biểu nào dưới đây về hoạt động của mạng là sai?",
+        options: {
+          A: "Định tuyến là việc tìm ra đường truyền tối ưu để chuyển gói tin từ nguồn tới đích.",
+          B: "Có nhiều giao thức mạng với những chức năng khác nhau. Giao thức này phụ trách việc định tuyến, trong khi giao thức khác thực hiện chức năng quản lí lưu lượng mạng.",
+          C: "Internet là mạng toàn cầu hoạt động theo giao thức TCP/IP.",
+          D: "Chỉ có một giao thức mạng duy nhất tên là TCP/IP."
+        },
+        ans: "D",
+        explanation: "TCP/IP là một bộ gồm rất nhiều giao thức phối hợp với nhau (TCP, IP, HTTP, DNS, FTP, SMTP...), không phải một giao thức duy nhất."
+      },
+      {
+        id: 33, lesson: "4B", lessonLabel: "Bài 4B", level: "TH", qNum: "Câu 2",
+        question: "Đặc tính nào sau đây là một trong các ưu điểm của giao thức TCP/IP?",
+        options: {
+          A: "Khả năng đối phó với độ trễ",
+          B: "Khả năng kiểm soát luồng",
+          C: "Khả năng hỗ trợ đa phương tiện",
+          D: "Hiệu suất trong môi trường yêu cầu thời gian thực"
+        },
+        ans: "B",
+        explanation: "TCP có cơ chế kiểm soát luồng (Flow Control) và kiểm soát tắc nghẽn giúp truyền dữ liệu ổn định, không mất gói."
+      },
+      {
+        id: 34, lesson: "4B", lessonLabel: "Bài 4B", level: "TH", qNum: "Câu 3",
+        question: "Nhược điểm nào sau đây thường được nhắc đến của giao thức TCP trong truyền tải dữ liệu thời gian thực?",
+        options: {
+          A: "Độ trễ cao do kiểm soát lỗi và luồng",
+          B: "Không có độ tin cậy",
+          C: "Không có khả năng mở rộng",
+          D: "Không hỗ trợ địa chỉ IP"
+        },
+        ans: "A",
+        explanation: "Do phải xác nhận từng gói tin và truyền lại khi lỗi nên TCP gây độ trễ cao, không tối ưu cho thoại/video trực tiếp thời gian thực."
+      },
+      {
+        id: 35, lesson: "4B", lessonLabel: "Bài 4B", level: "TH", qNum: "Câu 4",
+        question: "Địa chỉ MAC không có đặc điểm nào sau đây?",
+        options: {
+          A: "Được gán cố định cho phần cứng.",
+          B: "Dùng nhận diện thiết bị trong mạng LAN.",
+          C: "Cố định theo phần cứng.",
+          D: "Thay đổi tùy theo mạng đang kết nối."
+        },
+        ans: "D",
+        explanation: "Địa chỉ MAC (địa chỉ vật lý) được nhà sản xuất ghi cố định trên card mạng, không thay đổi khi chuyển sang mạng khác (chỉ địa chỉ IP mới thay đổi)."
+      },
+      {
+        id: 36, lesson: "4B", lessonLabel: "Bài 4B", level: "TH", qNum: "Câu 5",
+        question: "Phát biểu nào sau đây sai khi nói về các giao thức mạng?",
+        options: {
+          A: "HTTP là giao thức mạng phụ trách việc truyền tải các tệp siêu văn bản qua mạng.",
+          B: "SMTP là giao thức truyền tải thư điện tử qua mạng, được sử dụng trong việc gửi và nhận E-mail.",
+          C: "TCP là giao thức mạng phụ trách truyền tải dữ liệu giữa hai máy tính.",
+          D: "IP là giao thức phụ trách việc cấp phát các địa chỉ IP cho các cá nhân và tổ chức."
+        },
+        ans: "D",
+        explanation: "Việc cấp phát địa chỉ IP tự động là chức năng của giao thức DHCP (hoặc các tổ chức quản lý số hiệu Internet), không phải bản thân giao thức IP."
+      },
+      {
+        id: 37, lesson: "4B", lessonLabel: "Bài 4B", level: "TH", qNum: "Câu 6",
+        question: "Phát biểu nào sau đây KHÔNG đúng về địa chỉ IP?",
+        options: {
+          A: "Mỗi thiết bị tham gia mạng Internet đều phải gắn địa chỉ",
+          B: "Trong mạng cục bộ, mỗi thiết bị được gán một địa chỉ IP duy nhất",
+          C: "Có thể tạo được 2^8 địa chỉ IPv4",
+          D: "Có thể tạo được 2^128 địa chỉ IPv6"
+        },
+        ans: "C",
+        explanation: "Địa chỉ IPv4 dài 32 bit nên tạo được 2^32 (khoảng 4,3 tỉ) địa chỉ, không phải 2^8."
+      },
+      {
+        id: 38, lesson: "4B", lessonLabel: "Bài 4B", level: "TH", qNum: "Câu 7",
+        question: "Chọn phát biểu không phù hợp về địa chỉ IPv4.",
+        options: {
+          A: "Địa chỉ IPv4 là một chuỗi 32-bit được biểu diễn dưới dạng các số thập phân.",
+          B: "IPv4 được sử dụng phổ biến nhất trên Internet và trong các mạng máy tính.",
+          C: "Địa chỉ IPv4 là một tập hợp các số nguyên từ 0 đến 255.",
+          D: "Địa chỉ IPv4 là loại địa chỉ IP duy nhất."
+        },
+        ans: "D",
+        bookNote: "Sách khoanh nhầm B rồi gạch sửa lại đúng D (Địa chỉ IPv4 là loại địa chỉ IP duy nhất)",
+        editedOnBook: true,
+        explanation: "Ngoài IPv4 còn có địa chỉ IPv6 (128-bit) đang được triển khai rộng rãi thay thế dần IPv4."
+      },
+
+      // ==================== BÀI 6D: GIAO TIẾP VÀ ỨNG XỬ TRONG KHÔNG GIAN MẠNG (21 CÂU) ====================
+      {
+        id: 39, lesson: "6D", lessonLabel: "Bài 6D", level: "NB", qNum: "Câu 1",
+        question: "Không gian mạng là gì?",
+        options: {
+          A: "Một hệ điều hành được thiết kế đặc biệt để tối ưu hóa quá trình giao tiếp và truyền tải dữ liệu qua mạng máy tính.",
+          B: "Một ứng dụng nhắn tin trực tuyến, cho phép người dùng trò chuyện và chia sẻ tệp tin với nhau qua Internet.",
+          C: "Môi trường kỹ thuật số được tạo ra bởi hệ thống mạng máy tính, cho phép con người giao tiếp và tương tác trực tuyến.",
+          D: "Một nền tảng mạng xã hội phổ biến, nơi người dùng có thể kết nối và chia sẻ thông tin với nhau."
+        },
+        ans: "C",
+        explanation: "Không gian mạng là môi trường kỹ thuật số hình thành từ các hệ thống mạng máy tính kết nối toàn cầu, nơi con người tương tác trực tuyến."
+      },
+      {
+        id: 40, lesson: "6D", lessonLabel: "Bài 6D", level: "NB", qNum: "Câu 2",
+        question: "Không gian mạng (còn được gọi là thế giới ảo) là môi trường được tạo ra nhờ sử dụng mạng máy tính, trong đó ... có thể được coi là không gian mạng lớn nhất. Điền từ còn thiếu vào dấu ba chấm.",
+        options: { A: "LAN", B: "Facebook", C: "Internet", D: "Zalo" },
+        ans: "C",
+        explanation: "Internet kết nối hàng tỉ thiết bị toàn cầu nên được coi là không gian mạng lớn nhất."
+      },
+      {
+        id: 41, lesson: "6D", lessonLabel: "Bài 6D", level: "NB", qNum: "Câu 3",
+        question: "Ưu điểm của giao tiếp trong không gian mạng là:",
+        options: {
+          A: "Thuận tiện; tốn thời gian và chi phí; mở rộng kết nối xã hội; công cụ giao tiếp đa dạng.",
+          B: "Thuận tiện; tiết kiệm thời gian và chi phí; mở rộng kết nối xã hội; công cụ giao tiếp đa dạng.",
+          C: "Thuận tiện; tiết kiệm thời gian và chi phí; thu hẹp kết nối xã hội; công cụ giao tiếp đa dạng.",
+          D: "Bất tiện; tiết kiệm thời gian và chi phí; mở rộng kết nối xã hội; công cụ giao tiếp đa dạng."
+        },
+        ans: "B",
+        explanation: "Giao tiếp trong không gian mạng mang lại sự thuận tiện, tiết kiệm thời gian/chi phí, mở rộng kết nối và đa dạng công cụ."
+      },
+      {
+        id: 42, lesson: "6D", lessonLabel: "Bài 6D", level: "NB", qNum: "Câu 4",
+        question: "Nhược điểm của giao tiếp trong không gian mạng là:",
+        options: {
+          A: "Thiếu tín hiệu phi ngôn ngữ; đảm bảo về bảo mật và quyền riêng tư; thiếu kết nối quan hệ cá nhân chặt chẽ; dễ bị ảnh hưởng bởi sự cố kỹ thuật.",
+          B: "Tăng tín hiệu phi ngôn ngữ; ẩn chứa nhiều nguy cơ về bảo mật và quyền riêng tư; thiếu kết nối quan hệ cá nhân chặt chẽ; dễ bị ảnh hưởng bởi sự cố kỹ thuật.",
+          C: "Thiếu tín hiệu phi ngôn ngữ; ẩn chứa nhiều nguy cơ về bảo mật và quyền riêng tư; thiếu kết nối quan hệ cá nhân chặt chẽ; dễ bị ảnh hưởng bởi sự cố kỹ thuật.",
+          D: "Thiếu tín hiệu phi ngôn ngữ; ẩn chứa nhiều nguy cơ về bảo mật và quyền riêng tư; kết nối quan hệ cá nhân chặt chẽ; dễ bị ảnh hưởng bởi sự cố kỹ thuật."
+        },
+        ans: "C",
+        bookAnswer: "B",
+        bookNote: "CÂU SAI DUY NHẤT TRÊN SÁCH: Sách tô vàng B ('Tăng tín hiệu phi ngôn ngữ...'), đáp án đúng là C ('Thiếu tín hiệu phi ngôn ngữ...').",
+        explanation: "Giao tiếp trực tuyến bị THIẾU tín hiệu phi ngôn ngữ (ánh mắt, cử chỉ, nét mặt, ngữ điệu) chứ không phải 'tăng tín hiệu phi ngôn ngữ'."
+      },
+      {
+        id: 43, lesson: "6D", lessonLabel: "Bài 6D", level: "NB", qNum: "Câu 5",
+        question: "Không gian mạng là môi trường được tạo ra nhờ các mạng máy tính. Giao tiếp trong không gian mạng có nhiều ưu điểm song cũng tiềm ẩn những ... đòi hỏi người dùng phải biết ứng xử đúng cách. Điền cụm từ còn thiếu vào dấu ba chấm.",
+        options: { A: "điểm mạnh", B: "ưu thế", C: "lợi thế", D: "nhược điểm" },
+        ans: "D",
+        explanation: "Bên cạnh ưu điểm, giao tiếp trong không gian mạng luôn tiềm ẩn nhiều nhược điểm và rủi ro cần ứng xử văn minh."
+      },
+      {
+        id: 44, lesson: "6D", lessonLabel: "Bài 6D", level: "NB", qNum: "Câu 6",
+        question: "Chọn một ưu điểm khi giao tiếp trong không gian mạng.",
+        options: {
+          A: "Thiếu kết nối quan hệ cá nhân chặt chẽ",
+          B: "Ẩn chứa nhiều nguy cơ về bảo mật và quyền riêng tư",
+          C: "Thiếu tín hiệu phi ngôn ngữ",
+          D: "Tiết kiệm thời gian và chi phí"
+        },
+        ans: "D",
+        explanation: "Tiết kiệm thời gian và chi phí đi lại là ưu điểm nổi bật; các phương án A, B, C đều là nhược điểm."
+      },
+      {
+        id: 45, lesson: "6D", lessonLabel: "Bài 6D", level: "NB", qNum: "Câu 7",
+        question: "Chọn một nhược điểm khi giao tiếp trong không gian mạng.",
+        options: {
+          A: "Công cụ giao tiếp đa dạng",
+          B: "Tiết kiệm thời gian và chi phí",
+          C: "Dễ bị ảnh hưởng bởi sự cố kỹ thuật",
+          D: "Mở rộng kết nối xã hội"
+        },
+        ans: "C",
+        explanation: "Khi mất điện, nghẽn mạng hoặc lỗi thiết bị thì việc giao tiếp bị gián đoạn — đó là nhược điểm dễ bị ảnh hưởng bởi sự cố kỹ thuật."
+      },
+      {
+        id: 46, lesson: "6D", lessonLabel: "Bài 6D", level: "TH", qNum: "Câu 1",
+        question: "Ưu điểm lớn nhất của giao tiếp trong không gian mạng là gì?",
+        options: {
+          A: "Bảo mật tuyệt đối và không bao giờ bị lộ thông tin.",
+          B: "Giúp loại bỏ hoàn toàn giao tiếp trực tiếp.",
+          C: "Tiết kiệm thời gian và chi phí so với giao tiếp trực tiếp.",
+          D: "Giúp con người không cần gặp nhau mà vẫn hiểu rõ nhau."
+        },
+        ans: "C",
+        explanation: "Giao tiếp qua mạng giúp trao đổi tức thời mọi lúc mọi nơi, tiết kiệm đáng kể thời gian và chi phí di chuyển."
+      },
+      {
+        id: 47, lesson: "6D", lessonLabel: "Bài 6D", level: "TH", qNum: "Câu 2",
+        question: "Một nhược điểm của giao tiếp trên không gian mạng là gì?",
+        options: {
+          A: "Không thể chia sẻ tài liệu hoặc thông tin.",
+          B: "Thiếu tín hiệu phi ngôn ngữ, dễ gây hiểu lầm.",
+          C: "Không thể kết nối với người ở xa",
+          D: "Chỉ có thể giao tiếp qua tin nhắn, không hỗ trợ âm thanh hoặc video."
+        },
+        ans: "B",
+        explanation: "Thiếu biểu cảm khuôn mặt và giọng điệu khiến tin nhắn văn bản dễ bị người đọc hiểu sai sắc thái."
+      },
+      {
+        id: 48, lesson: "6D", lessonLabel: "Bài 6D", level: "TH", qNum: "Câu 3",
+        question: "Tại sao không gian mạng có thể ảnh hưởng đến quyền riêng tư của người dùng?",
+        options: {
+          A: "Thông tin cá nhân của người dùng có thể bị đánh cắp hoặc lộ lọt ra ngoài nếu không được bảo mật tốt, dẫn đến các nguy cơ xâm phạm quyền riêng tư.",
+          B: "Không gian mạng không có khả năng lưu trữ thông tin cá nhân của người dùng trên các máy chủ và cơ sở dữ liệu.",
+          C: "Không ai có thể bị theo dõi hoặc kiểm soát trên không gian mạng do tính chất phi tập trung và ẩn danh của nó.",
+          D: "Người dùng luôn có thể ẩn danh hoàn toàn trên không gian mạng và không bị theo dõi hoặc kiểm soát bởi bất kỳ ai."
+        },
+        ans: "A",
+        explanation: "Dữ liệu cá nhân lưu trên máy chủ trực tuyến có thể bị rò rỉ hoặc đánh cắp nếu thiếu biện pháp bảo mật."
+      },
+      {
+        id: 49, lesson: "6D", lessonLabel: "Bài 6D", level: "TH", qNum: "Câu 4",
+        question: "Trong giao tiếp trên không gian mạng, điều gì quan trọng để tránh hiểu lầm?",
+        options: {
+          A: "Gửi thật nhiều tin nhắn để thể hiện quan điểm của mình.",
+          B: "Tránh mọi cuộc tranh luận bằng cách không trả lời tin nhắn.",
+          C: "Chỉ dùng biểu tượng cảm xúc thay vì viết nội dung.",
+          D: "Sử dụng ngôn từ rõ ràng, tôn trọng người khác và kiểm tra kỹ nội dung trước khi gửi."
+        },
+        ans: "D",
+        explanation: "Diễn đạt mạch lạc, lịch sự và rà soát câu chữ trước khi gửi giúp hạn chế tối đa hiểu nhầm."
+      },
+      {
+        id: 50, lesson: "6D", lessonLabel: "Bài 6D", level: "TH", qNum: "Câu 5",
+        question: "Vì sao giao tiếp trong không gian mạng có thể làm giảm sự kết nối thực tế giữa con người?",
+        options: {
+          A: "Vì giao tiếp trực tuyến giúp con người hiểu nhau hơn.",
+          B: "Vì con người có thể quá phụ thuộc vào giao tiếp trực tuyến mà ít gặp gỡ trực tiếp.",
+          C: "Vì không gian mạng chỉ dùng để giải trí.",
+          D: "Vì giao tiếp trên mạng không bao giờ thay đổi thói quen giao tiếp của con người."
+        },
+        ans: "B",
+        explanation: "Lạm dụng tương tác trực tuyến khiến thời gian trò chuyện trực tiếp mặt đối mặt bị thu hẹp."
+      },
+      {
+        id: 51, lesson: "6D", lessonLabel: "Bài 6D", level: "TH", qNum: "Câu 6",
+        question: "Tại sao cần tôn trọng quyền riêng tư của người khác trên không gian mạng?",
+        options: {
+          A: "Vì luật pháp hiện hành không cho phép sử dụng thông tin cá nhân X của người khác trên mạng Internet mà không có sự cho phép.",
+          B: "Vì những hành động và tương tác trên không gian mạng không có ảnh hưởng đến cuộc sống thực tế của người dùng.",
+          C: "Vì một khi thông tin đã được chia sẻ trên mạng Internet, rất khó để kiểm soát việc lan truyền và sử dụng thông tin đó.",
+          D: "Vì việc chia sẻ thông tin cá nhân của người khác mà không được sự đồng ý có thể gây ra những hậu quả tiêu cực đối với họ."
+        },
+        ans: "D",
+        bookNote: "Sách khoanh nhầm B rồi gạch sửa lại đúng D (Vì việc chia sẻ thông tin cá nhân... gây hậu quả tiêu cực)",
+        editedOnBook: true,
+        explanation: "Tự ý phát tán thông tin riêng tư của người khác gây tổn hại danh dự, uy tín và cuộc sống của họ."
+      },
+      {
+        id: 52, lesson: "6D", lessonLabel: "Bài 6D", level: "TH", qNum: "Câu 7",
+        question: "Một trong những nguyên tắc quan trọng khi giao tiếp trên mạng xã hội là gì?",
+        options: {
+          A: "Gửi tin nhắn hàng loạt để truyền bá quan điểm cá nhân.",
+          B: "Chỉ chia sẻ thông tin mà mình thích, không quan tâm đến độ chính xác",
+          C: "Sử dụng từ ngữ gây tranh cãi để thu hút sự chú ý.",
+          D: "Không phát tán thông tin sai lệch hoặc chưa được kiểm chứng."
+        },
+        ans: "D",
+        explanation: "Kiểm chứng độ tin cậy của thông tin trước khi chia sẻ là nguyên tắc cốt lõi của ứng xử văn minh trên mạng."
+      },
+      {
+        id: 53, lesson: "6D", lessonLabel: "Bài 6D", level: "VD", qNum: "Câu 1",
+        question: "Khi tham gia một cuộc thảo luận trực tuyến, bạn phát hiện có người xúc phạm quan điểm của mình. Bạn nên làm gì?",
+        options: {
+          A: "Bỏ qua cuộc thảo luận và không bao giờ tham gia nữa",
+          B: "Báo cáo tất cả những ai có ý kiến trái chiều với mình.",
+          C: "Giữ bình tĩnh, phản hồi một cách lịch sự và không sử dụng từ ngữ khiêu khích.",
+          D: "Đáp trả bằng những lời lẽ mạnh mẽ hơn để bảo vệ ý kiến của mình."
+        },
+        ans: "C",
+        explanation: "Giữ bình tĩnh và phản hồi văn minh, lập luận lịch sự thể hiện bản lĩnh và văn hóa giao tiếp số."
+      },
+      {
+        id: 54, lesson: "6D", lessonLabel: "Bài 6D", level: "VD", qNum: "Câu 2",
+        question: "Nếu nhận được tin nhắn từ một tài khoản lạ yêu cầu cung cấp thông tin cá nhân, bạn nên làm gì?",
+        options: {
+          A: "Cung cấp thông tin để tránh bị làm phiền.",
+          B: "Đăng thông tin đó lên mạng xã hội để cảnh báo người khác",
+          C: "Chia sẻ với bạn bè để cùng trò chuyện với tài khoản đó.",
+          D: "Không trả lời và báo cáo tài khoản đó nếu thấy nghi ngờ."
+        },
+        ans: "D",
+        explanation: "Tuyệt đối không cung cấp dữ liệu cá nhân cho người lạ và sử dụng tính năng báo cáo (Report) khi có dấu hiệu lừa đảo."
+      },
+      {
+        id: 55, lesson: "6D", lessonLabel: "Bài 6D", level: "VD", qNum: "Câu 3",
+        question: "Khi giao tiếp trong không gian mạng, nên dùng hành động nào sau đây?",
+        options: {
+          A: "Chia sẻ các thông tin về thành công của bạn bè, các tấm gương sống đẹp,...",
+          B: "Chia sẻ thông tin cá nhân của người khác mà không được phép.",
+          C: "Liên tục gửi các tin nhắn vô thưởng vô phạt cho người khác",
+          D: "Nói xấu hoặc đe dọa người khác trên mạng xã hội."
+        },
+        ans: "A",
+        explanation: "Lan tỏa điều tích cực, gương người tốt việc tốt góp phần xây dựng môi trường mạng lành mạnh."
+      },
+      {
+        id: 56, lesson: "6D", lessonLabel: "Bài 6D", level: "VD", qNum: "Câu 4",
+        question: "Cách làm nào dưới đây phù hợp với tính nhân văn khi giao tiếp trong không gian mạng?",
+        options: {
+          A: "Chê bai việc làm của người khác",
+          B: "Tôn trọng ý kiến và quan điểm của người khác",
+          C: "Sử dụng từ ngữ thô tục và xúc phạm để thể hiện sự bất bình.",
+          D: "Chia sẻ thông tin cá nhân của người khác mà không được phép."
+        },
+        ans: "B",
+        explanation: "Tôn trọng sự khác biệt và quan điểm của người khác là biểu hiện của tính nhân văn trên không gian mạng."
+      },
+      {
+        id: 57, lesson: "6D", lessonLabel: "Bài 6D", level: "VD", qNum: "Câu 5",
+        question: "Khi đọc được một bình luận của người khác trên mạng xã hội thể hiện ý kiến trái ngược với quan điểm của mình. Hành động nào sau đây thể hiện sự tôn trọng và tinh thần xây dựng trong giao tiếp trên không gian mạng?",
+        options: {
+          A: "Kêu gọi mọi người cùng chỉ trích, cô lập người có ý kiến khác biệt.",
+          B: "Lờ đi hoặc tỏ thái độ mỉa mai để châm chọc người bình luận.",
+          C: "Trả lời bằng cách tấn công cá nhân, sử dụng ngôn từ xúc phạm.",
+          D: "Sử dụng lập luận logic và dẫn chứng cụ thể để bảo vệ quan điểm của mình."
+        },
+        ans: "D",
+        explanation: "Tranh luận dựa trên dẫn chứng khách quan và lập luận logic thể hiện tinh thần xây dựng."
+      },
+      {
+        id: 58, lesson: "6D", lessonLabel: "Bài 6D", level: "VD", qNum: "Câu 6",
+        question: "Trong nhóm lớp trên mạng xã hội, một bạn chia sẻ về hoàn cảnh khó khăn nên có thể không tham gia một số hoạt động của lớp nhưng bị một số bạn trêu đùa. Nếu là thành viên trong nhóm, hành động nào sau đây thể hiện ứng xử nhân văn?",
+        options: {
+          A: "Không phản hồi vì đó là chuyện riêng của bạn đăng bài.",
+          B: "Tham gia bình luận hài hước để không khí bớt căng thẳng.",
+          C: "Nhắc mọi người dừng trêu đùa và tôn trọng hoàn cảnh của bạn.",
+          D: "Chụp lại bài viết rồi chia sẻ sang nhóm khác để bàn luận."
+        },
+        ans: "C",
+        explanation: "Lên tiếng bênh vực, nhắc nhở bạn bè dừng trêu đùa và cảm thông với hoàn cảnh của bạn là hành động nhân văn."
+      },
+      {
+        id: 59, lesson: "6D", lessonLabel: "Bài 6D", level: "VD", qNum: "Câu 7",
+        question: "Bạn của Lan đang bị một nhóm người lạ trên mạng xã hội liên tục gửi tin nhắn đe dọa và đăng tải các thông tin sai sự thật nhằm bêu rếu danh dự. Để giúp đỡ bạn mình một cách an toàn và đúng pháp luật, Lan nên khuyên bạn thực hiện hành động nào sau đây?",
+        options: {
+          A: "Giữ im lặng hoàn toàn và xóa hết các tin nhắn đó để tránh cảm thấy lo âu, sợ hãi.",
+          B: "Giữ lại các bằng chứng (ảnh chụp màn hình) và nhờ người lớn hoặc cơ quan chức năng hỗ trợ.",
+          C: "Rủ thêm nhiều người khác cùng vào nhắn tin chửi bới lại nhóm người kia để trả đũa.",
+          D: "Tìm cách truy cập trái phép vào tài khoản của nhóm người đó để xóa bỏ các bài đăng xấu."
+        },
+        ans: "B",
+        explanation: "Lưu giữ bằng chứng (ảnh chụp màn hình, đường link) và báo cho gia đình, nhà trường hoặc cơ quan chức năng để xử lý theo pháp luật."
+      },
+
+      // ==================== BÀI 7F: HTML VÀ CẤU TRÚC TRANG WEB (20 CÂU) ====================
+      {
+        id: 60, lesson: "7F", lessonLabel: "Bài 7F", level: "NB", qNum: "Câu 1",
+        question: "HTML là gì?",
+        options: {
+          A: "Ngôn ngữ lập trình siêu văn bản.",
+          B: "Ngôn ngữ thiết kế siêu văn bản.",
+          C: "Ngôn ngữ đánh dấu siêu văn bản.",
+          D: "Ngôn ngữ trình bày siêu văn bản."
+        },
+        ans: "C",
+        explanation: "HTML (HyperText Markup Language) là ngôn ngữ đánh dấu siêu văn bản."
+      },
+      {
+        id: 61, lesson: "7F", lessonLabel: "Bài 7F", level: "NB", qNum: "Câu 2",
+        question: "Phần mở rộng của trang HTML là",
+        options: { A: ".hltm", B: ".hml", C: ".htl", D: ".htm" },
+        ans: "D",
+        explanation: "Tệp trang web HTML có phần mở rộng chuẩn là .html hoặc .htm."
+      },
+      {
+        id: 62, lesson: "7F", lessonLabel: "Bài 7F", level: "NB", qNum: "Câu 3",
+        question: "Nội dung trên trang HTML bao gồm phần văn bản (text) và các kí tự đánh dấu đặc biệt nằm trong cặp dấu",
+        options: { A: "\"(\", \")\".", B: "\"{\", \"}\".", C: "\"<\", \">\".", D: "\"\\\", \"\\\"." },
+        ans: "C",
+        explanation: "Các thẻ đánh dấu HTML luôn được đặt bên trong cặp dấu ngoặc nhọn < và >."
+      },
+      {
+        id: 63, lesson: "7F", lessonLabel: "Bài 7F", level: "NB", qNum: "Câu 4",
+        question: "Phần tử HTML có ý nghĩa chú thích trong tệp HTML có dạng như thế nào?",
+        options: { A: "!-- chú thích --!.", B: "<!-- chú thích -->.", C: "// chú thích.", D: "{...chú thích...}." },
+        ans: "B",
+        explanation: "Cú pháp chú thích trong HTML bắt đầu bằng <!-- và kết thúc bằng -->."
+      },
+      {
+        id: 64, lesson: "7F", lessonLabel: "Bài 7F", level: "NB", qNum: "Câu 5",
+        question: "Phương án nào sau đây là tên của một phần mềm soạn thảo HTML?",
+        options: { A: "Mozilla Firefox.", B: "w3schools.com.", C: "Spotify.", D: "Sublime Text." },
+        ans: "D",
+        explanation: "Sublime Text (cùng với Notepad++, VS Code) là phần mềm soạn thảo mã nguồn HTML; Firefox là trình duyệt web."
+      },
+      {
+        id: 65, lesson: "7F", lessonLabel: "Bài 7F", level: "NB", qNum: "Câu 6",
+        question: "Phần mềm tương tự Notepad trên hệ điều hành MacOS là",
+        options: { A: "TextEdit.", B: "Sublime Text.", C: "HyperText.", D: "Notepad++." },
+        ans: "A",
+        explanation: "Trên macOS, trình soạn thảo văn bản thuần mặc định tương tự Notepad là TextEdit."
+      },
+      {
+        id: 66, lesson: "7F", lessonLabel: "Bài 7F", level: "NB", qNum: "Câu 7",
+        question: "Phiên bản hiện tại của HTML là",
+        options: { A: "HTML4.", B: "HTML5.", C: "HTML6.", D: "HTML7." },
+        ans: "B",
+        explanation: "Phiên bản chuẩn hiện hành được sử dụng rộng rãi của HTML là HTML5."
+      },
+      {
+        id: 67, lesson: "7F", lessonLabel: "Bài 7F", level: "NB", qNum: "Câu 8",
+        question: "HTML được viết tắt của cụm từ nào sau đây?",
+        options: {
+          A: "HyperText Markup Language.",
+          B: "HighText Machine Learning.",
+          C: "Hyper Transfer Markup Language.",
+          D: "Hyperlink Text Management Language."
+        },
+        ans: "A",
+        explanation: "HTML viết tắt của HyperText Markup Language."
+      },
+      {
+        id: 68, lesson: "7F", lessonLabel: "Bài 7F", level: "NB", qNum: "Câu 9",
+        question: "Phần đầu trang web đặt trong thẻ HTML nào sau đây?",
+        options: { A: "<head>", B: "<body>", C: "<title>", D: "<header>" },
+        ans: "A",
+        explanation: "Phần đầu chứa thông tin mô tả của tệp HTML nằm trong cặp thẻ <head>...</head>."
+      },
+      {
+        id: 69, lesson: "7F", lessonLabel: "Bài 7F", level: "NB", qNum: "Câu 10",
+        question: "Phần nội dung hiển thị trên thanh tiêu đề của cửa sổ trình duyệt được đặt trong cặp thẻ HTML nào?",
+        options: { A: "<head></head>.", B: "<html></html>.", C: "<title></title>.", D: "<body></body>." },
+        ans: "C",
+        explanation: "Nội dung trong cặp thẻ <title></title> hiển thị trên thẻ (tab) hoặc thanh tiêu đề trình duyệt."
+      },
+      {
+        id: 70, lesson: "7F", lessonLabel: "Bài 7F", level: "NB", qNum: "Câu 11",
+        question: "Thành phần nào sau đây không nằm trong thẻ <head>?",
+        options: { A: "<meta>", B: "<title>", C: "<h1>", D: "<style>" },
+        ans: "C",
+        explanation: "Thẻ tiêu đề nội dung <h1> nằm trong phần thân <body>, không nằm trong <head>."
+      },
+      {
+        id: 71, lesson: "7F", lessonLabel: "Bài 7F", level: "NB", qNum: "Câu 12",
+        question: "Mã lệnh nào sau đây khai báo trang web sử dụng phiên bản HTML5?",
+        options: { A: "<html5>", B: "<!DOCTYPE html>", C: "<meta charset=\"utf-8\">", D: "<script>" },
+        ans: "B",
+        explanation: "Dòng khai báo <!DOCTYPE html> ở đầu tệp thông báo cho trình duyệt biết trang sử dụng chuẩn HTML5."
+      },
+      {
+        id: 72, lesson: "7F", lessonLabel: "Bài 7F", level: "TH", qNum: "Câu 1",
+        question: "Trên trang HTML, thẻ p có ý nghĩa gì?",
+        options: { A: "Đoạn văn bản", B: "Tiêu đề trang web", C: "Tiêu đề văn bản", D: "Một câu trích dẫn ngắn" },
+        ans: "A",
+        explanation: "Thẻ <p> (Paragraph) dùng để định nghĩa một đoạn văn bản trên trang web."
+      },
+      {
+        id: 73, lesson: "7F", lessonLabel: "Bài 7F", level: "TH", qNum: "Câu 2",
+        question: "Phát biểu nào sau đây sai?",
+        options: {
+          A: "Một phần tử HTML được định nghĩa bởi thẻ bắt đầu, thẻ kết thúc và phần nội dung nằm giữa cặp thẻ này.",
+          B: "Dòng đầu tiên của mỗi tệp HTML có dạng <!DOCTYPE html> có vai trò thông báo kiểu của tệp là html và được xem là phần tử HTML.",
+          C: "<br> là thẻ đơn.",
+          D: "HTML không nhận biết kí tự xuống dòng (nhấn phím Enter) để kết thúc đoạn văn bản như các phần mềm soạn thảo văn bản thông thường."
+        },
+        ans: "B",
+        explanation: "Khai báo <!DOCTYPE html> chỉ là chỉ thị khai báo kiểu tài liệu cho trình duyệt, KHÔNG được xem là một phần tử HTML."
+      },
+      {
+        id: 74, lesson: "7F", lessonLabel: "Bài 7F", level: "TH", qNum: "Câu 3",
+        question: "Phát biểu nào đây đúng?",
+        options: {
+          A: "Phần tử <meta> nằm trong phần tử <body> và được dùng để mô tả các thông tin bổ sung của trang web như cách mã hoá Unicode, từ khoá dùng để tìm kiếm trang, tên tác giả trang web",
+          B: "Trong sơ đồ hình cây HTML, phần tử <head> là phần tử gốc (root)",
+          C: "Phần tử <title> nằm trong <head> và phải là văn bản thường, không được phép chứa các phần tử con",
+          D: "Phần tử <html> là không bắt buộc"
+        },
+        ans: "C",
+        explanation: "<title> nằm trong <head> và chỉ chứa văn bản thuần túy; <meta> nằm trong <head>, còn phần tử gốc là <html>."
+      },
+      {
+        id: 75, lesson: "7F", lessonLabel: "Bài 7F", level: "VD", qNum: "Câu 1",
+        question: "Để phần mềm Notepad hiển thị và hỗ trợ soạn thảo HTML em cần thực hiện lệnh gì?",
+        options: { A: "View -> Syntax -> HTML.", B: "View -> H -> HTML.", C: "Language -> H -> HTML.", D: "Language -> Syntax -> HTML." },
+        ans: "C",
+        explanation: "Trong Notepad++, chọn bảng chọn Language -> H -> HTML để bật tô màu cú pháp HTML."
+      },
+      {
+        id: 76, lesson: "7F", lessonLabel: "Bài 7F", level: "VD", qNum: "Câu 2",
+        question: "Em sử dụng thẻ nào để chèn dòng kẻ ngang vào trang HTML?",
+        options: { A: "<br/>.", B: "<hr/>.", C: "<qr/>.", D: "<dr/>." },
+        ans: "B",
+        explanation: "Thẻ <hr> (hoặc <hr/>) tạo một đường kẻ ngang phân tách nội dung."
+      },
+      {
+        id: 77, lesson: "7F", lessonLabel: "Bài 7F", level: "VD", qNum: "Câu 3",
+        question: "Em sử dụng đoạn mã nào để hiển thị hình ảnh koala.jpg trên trang web?",
+        options: {
+          A: "<img src=koala.jpg>.",
+          B: "<pic src=\"koala.jpg\">.",
+          C: "<pic link=\"koala.jpg\">.",
+          D: "<img src=\"koala.jpg\">."
+        },
+        ans: "D",
+        explanation: "Cú pháp chuẩn chèn ảnh là <img src=\"koala.jpg\"> với giá trị đường dẫn đặt trong cặp nháy kép."
+      },
+      {
+        id: 78, lesson: "7F", lessonLabel: "Bài 7F", level: "VD", qNum: "Câu 4",
+        question: "Đoạn mã HTML của câu “The RMS Titanic, a luxury steamship, sank on April 15, 1912 after striking an iceberg.” là (với chữ RMS Titanic in nghiêng và April 15, 1912 in đậm)",
+        options: {
+          A: "<p>The <b>RMS Titanic</b>, a luxury steamship, sank on <i>April 15, 1912</i> after striking an iceberg.</p>.",
+          B: "<p>The <i>RMS Titanic</i>, a luxury steamship, sank on <u>April 15, 1912</u> after striking an iceberg.</p>.",
+          C: "<p>The <u>RMS Titanic</u>, a luxury steamship, sank on <b>April 15, 1912</b> after striking an iceberg.</p>.",
+          D: "<p>The <i>RMS Titanic</i>, a luxury steamship, sank on <b>April 15, 1912</b> after striking an iceberg.</p>."
+        },
+        ans: "D",
+        explanation: "Thẻ <i> in nghiêng cụm 'RMS Titanic' và thẻ <b> in đậm ngày 'April 15, 1912'."
+      },
+      {
+        id: 79, lesson: "7F", lessonLabel: "Bài 7F", level: "VDC", qNum: "Câu 5",
+        question: "Thẻ nào trong HTML được sử dụng để định nghĩa từ viết tắt hoặc tóm tắt một đoạn nội dung nào đó?",
+        options: { A: "<abbr>.", B: "<wbr>.", C: "<bdo>.", D: "<svgt>." },
+        ans: "A",
+        explanation: "Thẻ <abbr> (Abbreviation) dùng để định nghĩa từ viết tắt kèm giải thích qua thuộc tính title."
+      },
+
+      // ==================== BÀI 8F: ĐỊNH DẠNG VĂN BẢN (28 CÂU: TRANG 117 + TRANG 118–119) ====================
+      {
+        id: 80, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 1",
+        question: "Thuộc tính nào dùng để thiết lập định dạng văn bản như chọn màu sắc, phông chữ, cỡ chữ, kiểu chữ, căn lề, tạo khung,... cho một phần tử HTML?",
+        options: { A: "format.", B: "style.", C: "design.", D: "set." },
+        ans: "B",
+        explanation: "Thuộc tính style trong thẻ HTML dùng để khai báo các định dạng CSS cho phần tử."
+      },
+      {
+        id: 81, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 2",
+        question: "Trên trang HTML, giá trị màu sắc được sử dụng theo giá trị trong hệ màu nào?",
+        options: { A: "RBG", B: "CMYK", C: "RGB", D: "RYB" },
+        ans: "C",
+        explanation: "Màu sắc hiển thị trên màn hình web sử dụng hệ màu cộng RGB (Red - Green - Blue)."
+      },
+      {
+        id: 82, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 3",
+        question: "Khi muốn thực hiện nhiều định dạng phông đồng thời, em ngăn cách các cặp tên:giá trị trong phần giá trị của thuộc tính bằng dấu gì?",
+        options: { A: "Dấu \";\".", B: "Dấu \",\".", C: "Dấu \".\".", D: "Dấu cách." },
+        ans: "A",
+        explanation: "Các khai báo thuộc tính CSS bên trong style=\"...\" được ngăn cách với nhau bằng dấu chấm phẩy (;)."
+      },
+      {
+        id: 83, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 4",
+        question: "HTML5 không hỗ trợ thẻ nào sau đây?",
+        options: { A: "<em>.", B: "<u>.", C: "<strong>.", D: "<del>." },
+        ans: "B",
+        explanation: "HTML5 không hỗ trợ thẻ <u> mà thay bằng thuộc tính CSS text-decoration:underline."
+      },
+      {
+        id: 84, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 5",
+        question: "Thẻ HTML nào sau đây tạo đường kẻ ngang trong trang web?",
+        options: { A: "<br>", B: "<hr>", C: "<line>", D: "<border>" },
+        ans: "B",
+        explanation: "Thẻ <hr> (Horizontal Rule) tạo một đường kẻ ngang trên trang web."
+      },
+      {
+        id: 85, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 6",
+        question: "Thẻ HTML nào sau đây tạo đề mục có kích cỡ lớn nhất trong trang web?",
+        options: { A: "<h1>", B: "<h6>", C: "<header>", D: "<title>" },
+        ans: "A",
+        explanation: "Trong 6 cấp tiêu đề từ <h1> đến <h6>, thẻ <h1> có kích cỡ chữ lớn nhất và quan trọng nhất."
+      },
+      {
+        id: 86, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 7",
+        question: "Thẻ <h6> trong HTML có tác dụng nào sau đây?",
+        options: {
+          A: "Tạo đề mục lớn nhất.",
+          B: "Tạo đề mục nhỏ nhất.",
+          C: "Tạo đề mục trung bình.",
+          D: "Không có tác dụng gì."
+        },
+        ans: "B",
+        explanation: "Thẻ <h6> tạo đề mục có kích cỡ nhỏ nhất trong nhóm thẻ tiêu đề <h1>–<h6>."
+      },
+      {
+        id: 87, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 8",
+        question: "Trong HTML, thẻ <b> và <strong> có tác dụng nào sau đây?",
+        options: { A: "In nghiêng chữ.", B: "Gạch chân chữ.", C: "In đậm chữ.", D: "Gạch ngang chữ." },
+        ans: "C",
+        explanation: "Cả thẻ <b> và <strong> đều hiển thị văn bản dạng chữ in đậm."
+      },
+      {
+        id: 88, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 9",
+        question: "Thẻ HTML nào sau đây định dạng chữ in nghiêng cho văn bản trong trang web?",
+        options: { A: "<italic>", B: "<b>", C: "<u>", D: "<i>" },
+        ans: "D",
+        explanation: "Thẻ <i> (Italic) hoặc <em> dùng để in nghiêng văn bản."
+      },
+      {
+        id: 89, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 10",
+        question: "Thẻ HTML nào sau đây định dạng gạch chân văn bản?",
+        options: { A: "<u>", B: "<underline>", C: "<sub>", D: "<del>" },
+        ans: "A",
+        explanation: "Trong các phiên bản HTML trước đây, thẻ <u> dùng để gạch chân văn bản."
+      },
+      {
+        id: 90, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 11",
+        question: "Định dạng chỉ số trên (ví dụ: a^2), sử dụng thẻ HTML nào sau đây?",
+        options: { A: "<sup>", B: "<sub>", C: "<i>", D: "<b>" },
+        ans: "A",
+        explanation: "Thẻ <sup> (Superscript) hiển thị ký tự ở vị trí chỉ số trên."
+      },
+      {
+        id: 91, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 12",
+        question: "Định dạng chỉ số dưới (ví dụ: O_2), sử dụng thẻ HTML nào sau đây?",
+        options: { A: "<sup>", B: "<sub>", C: "<small>", D: "<low>" },
+        ans: "B",
+        explanation: "Thẻ <sub> (Subscript) hiển thị ký tự ở vị trí chỉ số dưới."
+      },
+      {
+        id: 92, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 13",
+        question: "Trong HTML5, thẻ nào sau đây dùng đánh dấu văn bản bị xóa?",
+        options: { A: "<del>", B: "<strike>", C: "<mark>", D: "<delete>" },
+        ans: "A",
+        explanation: "Thẻ <del> tạo nét gạch ngang xuyên qua chữ để biểu thị văn bản đã bị xóa."
+      },
+      {
+        id: 93, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 14",
+        question: "Trong HTML, thẻ <mark> có tác dụng nào sau đây?",
+        options: {
+          A: "Đánh dấu văn bản bằng màu nền nổi bật.",
+          B: "Định dạng gạch ngang chữ.",
+          C: "Định dạng chữ in đậm.",
+          D: "Canh giữa văn bản."
+        },
+        ans: "A",
+        explanation: "Thẻ <mark> tô sáng (highlight) đoạn văn bản bằng màu nền vàng nổi bật."
+      },
+      {
+        id: 94, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 15",
+        question: "Trong HTML, thẻ nào sau đây tạo dấu ngắt dòng?",
+        options: { A: "<break>", B: "<newline>", C: "<br>", D: "<hr>" },
+        ans: "C",
+        explanation: "Thẻ <br> (Line Break) ngắt dòng văn bản tại vị trí đặt thẻ."
+      },
+      {
+        id: 95, lesson: "8F", lessonLabel: "Bài 8F", level: "NB", qNum: "Câu 16",
+        question: "Trong HTML, thẻ nào sau đây giữ nguyên định dạng văn bản?",
+        options: { A: "<pre>", B: "<p>", C: "<div>", D: "<span>" },
+        ans: "A",
+        bookNote: "Sách khoanh nhầm B (<p>) rồi gạch sửa lại đúng A (<pre>)",
+        editedOnBook: true,
+        explanation: "Thẻ <pre> giữ nguyên mọi dấu cách và xuống dòng y hệt trong mã nguồn."
+      },
+      {
+        id: 96, lesson: "8F", lessonLabel: "Bài 8F", level: "TH", qNum: "Câu 1",
+        question: "Phát biểu nào sau đây đúng?",
+        options: {
+          A: "Thẻ <hr> dùng để xuống dòng trên trang web.",
+          B: "Tiêu đề văn bản được định dạng bởi thẻ <hx> với 7 mức tiêu đề từ <h1> đến <h7>.",
+          C: "Cặp thẻ <div>...</div> hay <span>...</span> tạo một khối chứa nội dung bất kì đặt ở giữa hai thẻ.",
+          D: "Mỗi thẻ HTML đều phải có thuộc tính."
+        },
+        ans: "C",
+        explanation: "<div> (khối cấp block) và <span> (khối nội dòng inline) dùng để gom nhóm nội dung bất kỳ."
+      },
+      {
+        id: 97, lesson: "8F", lessonLabel: "Bài 8F", level: "TH", qNum: "Câu 2",
+        question: "Giá trị nào trong thuộc tính style dùng để định dạng phông chữ?",
+        options: { A: "font-style.", B: "font-size.", C: "font-type.", D: "font-family." },
+        ans: "D",
+        explanation: "Thuộc tính CSS font-family xác định tên phông chữ."
+      },
+      {
+        id: 98, lesson: "8F", lessonLabel: "Bài 8F", level: "TH", qNum: "Câu 3",
+        question: "Thẻ nào sau đây có thể xuất hiện nhiều hơn một lần trong tệp HTML?",
+        options: { A: "<html>", B: "<body>", C: "<head>", D: "<h2>" },
+        ans: "D",
+        explanation: "Một trang HTML có thể chứa nhiều tiêu đề mục <h2>, còn <html>, <head>, <body> chỉ có duy nhất một cặp."
+      },
+      {
+        id: 99, lesson: "8F", lessonLabel: "Bài 8F", level: "TH", qNum: "Câu 4",
+        question: "HTML5 không hỗ trợ thẻ nào dưới đây?",
+        options: { A: "<b>", B: "<small>", C: "<del>", D: "<u>" },
+        ans: "D",
+        explanation: "HTML5 không hỗ trợ thẻ <u> mà thay bằng CSS text-decoration:underline."
+      },
+      {
+        id: 100, lesson: "8F", lessonLabel: "Bài 8F", level: "TH", qNum: "Câu 5",
+        question: "Phần tử HTML nào sau đây chỉ có thẻ mở?",
+        options: { A: "<h1>.", B: "<p>.", C: "<hr>.", D: "<div>." },
+        ans: "C",
+        explanation: "<hr> là thẻ đơn, chỉ có thẻ mở."
+      },
+      {
+        id: 101, lesson: "8F", lessonLabel: "Bài 8F", level: "TH", qNum: "Câu 6",
+        question: "Phần tử HTML nào sau đây có đủ thẻ mở và thẻ đóng?",
+        options: { A: "<img>.", B: "<br>.", C: "<strong>.", D: "<input>." },
+        ans: "C",
+        explanation: "<strong>...</strong> là thẻ đôi có đủ thẻ mở và thẻ đóng."
+      },
+      {
+        id: 102, lesson: "8F", lessonLabel: "Bài 8F", level: "VD", qNum: "Câu 1",
+        question: "Để giảm cỡ chữ, em sử dụng thẻ nào trong HTML?",
+        options: { A: "<small>.", B: "<downsize>.", C: "<sup>.", D: "<figure>." },
+        ans: "A",
+        explanation: "Thẻ <small> hiển thị văn bản với kích thước nhỏ hơn bình thường."
+      },
+      {
+        id: 103, lesson: "8F", lessonLabel: "Bài 8F", level: "VD", qNum: "Câu 2",
+        question: "Đoạn mã HTML để hiển thị công thức H2SO4 là gì?",
+        options: {
+          A: "<p>H<sup>2</sup>SO<sup>4</sup></p>",
+          B: "<p>H<small>2</small>SO<small>4</small></p>",
+          C: "<p>H<sub>2</sub>SO<sub>4</sub></p>",
+          D: "<p>H<down>2</down>SO<down>4</down></p>"
+        },
+        ans: "C",
+        explanation: "Dùng thẻ <sub> cho số 2 và số 4 để tạo chỉ số dưới trong công thức hóa học."
+      },
+      {
+        id: 104, lesson: "8F", lessonLabel: "Bài 8F", level: "VD", qNum: "Câu 3",
+        question: "Trong HTML5, thẻ nào dùng để đánh dấu xoá (bằng nét gạch giữa chữ)?",
+        options: { A: "<u>.", B: "<del>.", C: "<cut>.", D: "<remove>." },
+        ans: "B",
+        explanation: "Thẻ <del> tạo đường gạch ngang giữa chữ."
+      },
+      {
+        id: 105, lesson: "8F", lessonLabel: "Bài 8F", level: "VD", qNum: "Câu 4",
+        question: "Trong HTML5, đoạn mã dùng để hiển thị dòng chữ Note gạch chân là",
+        options: {
+          A: "<p><u>Note</u></p>.",
+          B: "<p style=\"font-decoration:underline\">Note</p>.",
+          C: "<p style=\"text-decoration:underline\">Note</p>.",
+          D: "<p style=\"font-style:underline\">Note</p>."
+        },
+        ans: "C",
+        explanation: "Dùng thuộc tính style=\"text-decoration:underline\" để gạch chân văn bản trong HTML5."
+      },
+      {
+        id: 106, lesson: "8F", lessonLabel: "Bài 8F", level: "VD", qNum: "Câu 5",
+        question: "Để định dạng kiểu chữ đậm và chữ màu đỏ cho tiêu đề “Lịch sử phát triển HTML”, em cần viết mã HTML như thế nào?",
+        options: {
+          A: "<h1 style=\"color:red\"><em>Lịch sử phát triển HTML</em></h1>.",
+          B: "<h1 style=\"color:rgb(205, 0, 0)\"><b>Lịch sử phát triển HTML</b></h1>.",
+          C: "<p style=\"color:red\"><strong>Lịch sử phát triển HTML</strong></p>.",
+          D: "<h1 style=\"color:red\"><strong>Lịch sử phát triển HTML</strong></h1>."
+        },
+        ans: "D",
+        explanation: "Dùng <h1> cho tiêu đề lớn, style=\"color:red\" cho màu đỏ và <strong> cho chữ in đậm."
+      },
+      {
+        id: 107, lesson: "8F", lessonLabel: "Bài 8F", level: "VDC", qNum: "Câu 6",
+        question: "Để đưa tiêu đề “Lịch sử phát triển HTML” ra giữa trang, em cần viết mã HTML như thế nào?",
+        options: {
+          A: "<h1 style=\"text-align:center\">Lịch sử phát triển HTML</h1>.",
+          B: "<h1 style=\"text-position:center\">Lịch sử phát triển HTML</h1>.",
+          C: "<h1 style=\"vertical-align:center\">Lịch sử phát triển HTML</h1>.",
+          D: "<h1 style=\"text-decoration\">Lịch sử phát triển HTML</h1>."
+        },
+        ans: "A",
+        explanation: "Thuộc tính CSS text-align:center căn lề văn bản ra chính giữa trang."
+      },
+
+      // ==================== BÀI 9F: TẠO DANH SÁCH, BẢNG (24 CÂU) ====================
+      {
+        id: 108, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 1",
+        question: "Thẻ HTML nào sau đây tạo danh sách có thứ tự trong trang web?",
+        options: { A: "<ul>", B: "<li>", C: "<ol>", D: "<dl>" },
+        ans: "C",
+        explanation: "Thẻ <ol> (Ordered List) tạo danh sách có đánh số thứ tự."
+      },
+      {
+        id: 109, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 2",
+        question: "Trong HTML, thẻ <li> có chức năng nào sau đây khi tạo danh sách trong trang web?",
+        options: {
+          A: "Định dạng danh sách.",
+          B: "Xác định các mục trong danh sách.",
+          C: "Tạo danh sách có thứ tự.",
+          D: "Xóa danh sách."
+        },
+        ans: "B",
+        bookNote: "Sách khoanh nhầm C rồi gạch sửa lại đúng B (Xác định các mục trong danh sách)",
+        editedOnBook: true,
+        explanation: "Thẻ <li> (List Item) xác định từng mục con bên trong danh sách <ol> hoặc <ul>."
+      },
+      {
+        id: 110, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 3",
+        question: "Trong HTML, khi không được chỉ định, thuộc tính type của thẻ <ol> nhận giá trị mặc định nào sau đây?",
+        options: { A: "1", B: "A", C: "I", D: "a" },
+        ans: "A",
+        explanation: "Giá trị mặc định của <ol> là kiểu số Ả Rập: 1, 2, 3..."
+      },
+      {
+        id: 111, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 4",
+        question: "Thẻ HTML nào sau đây tạo danh sách không có thứ tự?",
+        options: { A: "<ul>", B: "<ol>", C: "<dl>", D: "<li>" },
+        ans: "A",
+        bookNote: "Sách khoanh nhầm C (<dl>) rồi gạch sửa lại đúng A (<ul>)",
+        editedOnBook: true,
+        explanation: "Thẻ <ul> (Unordered List) tạo danh sách không có thứ tự."
+      },
+      {
+        id: 112, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 5",
+        question: "Trong HTML, thuộc tính type của thẻ <ul> có giá trị mặc định nào dưới đây?",
+        options: { A: "disc", B: "circle", C: "square", D: "none" },
+        ans: "A",
+        explanation: "Mặc định danh sách <ul> dùng dấu chấm tròn đặc (disc)."
+      },
+      {
+        id: 113, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 6",
+        question: "Trong HTML, thuộc tính start trong thẻ <ol> có tác dụng nào sau đây?",
+        options: {
+          A: "Xác định kiểu danh sách.",
+          B: "Xác định số thứ tự bắt đầu.",
+          C: "Xác định màu sắc danh sách.",
+          D: "Xác định khoảng cách giữa các dòng."
+        },
+        ans: "B",
+        explanation: "Thuộc tính start quy định số thứ tự bắt đầu của danh sách <ol>."
+      },
+      {
+        id: 114, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 7",
+        question: "Trong HTML, thẻ nào sau đây dùng để tạo danh sách mô tả?",
+        options: { A: "<ol>", B: "<ul>", C: "<dl>", D: "<li>" },
+        ans: "C",
+        explanation: "Thẻ <dl> (Description List) dùng để tạo danh sách mô tả."
+      },
+      {
+        id: 115, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 8",
+        question: "Trong HTML, thẻ <dt> có chức năng nào sau đây?",
+        options: {
+          A: "Xác định tên hoặc thuật ngữ cần mô tả.",
+          B: "Xác định nội dung mô tả cho thuật ngữ.",
+          C: "Tạo danh sách có thứ tự.",
+          D: "Tạo danh sách không có thứ tự."
+        },
+        ans: "A",
+        explanation: "Thẻ <dt> xác định tên mục hoặc thuật ngữ cần mô tả trong <dl>."
+      },
+      {
+        id: 116, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 9",
+        question: "Trong HTML, thẻ <dd> có chức năng nào sau đây?",
+        options: {
+          A: "Tạo tên của danh sách",
+          B: "Xác định nội dung mô tả hoặc giải thích cho một mục",
+          C: "Tạo một mục trong danh sách có thứ tự",
+          D: "Xác định số thứ tự bắt đầu của danh sách"
+        },
+        ans: "B",
+        explanation: "Thẻ <dd> chứa nội dung giải thích/mô tả cho thuật ngữ <dt>."
+      },
+      {
+        id: 117, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 10",
+        question: "Thẻ HTML nào sau đây tạo bảng trong trang web?",
+        options: { A: "<table>", B: "<thead>", C: "<style>", D: "<title>" },
+        ans: "A",
+        explanation: "Thẻ <table> khai báo bảng dữ liệu trên trang web."
+      },
+      {
+        id: 118, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 11",
+        question: "Trong HTML, thẻ <tr> có chức năng nào sau đây?",
+        options: { A: "Tạo bảng.", B: "Tạo hàng trong bảng.", C: "Tạo cột trong bảng.", D: "Định dạng bảng." },
+        ans: "B",
+        explanation: "Thẻ <tr> (Table Row) tạo một hàng trong bảng."
+      },
+      {
+        id: 119, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 12",
+        question: "Thẻ HTML dùng để tạo các ô dữ liệu trong bảng là",
+        options: { A: "<td>.", B: "<th>.", C: "<table>.", D: "<tr>." },
+        ans: "A",
+        explanation: "Thẻ <td> (Table Data) tạo từng ô dữ liệu trong hàng <tr>."
+      },
+      {
+        id: 120, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 13",
+        question: "Trong HTML, thuộc tính nào sau đây tạo đường viền cho bảng?",
+        options: { A: "border", B: "cellspacing", C: "padding", D: "align" },
+        ans: "A",
+        explanation: "Thuộc tính border tạo khung viền cho bảng."
+      },
+      {
+        id: 121, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 14",
+        question: "Trong HTML, thuộc tính nào sau đây của thẻ <td> gộp các ô theo hàng ngang?",
+        options: { A: "rowspan", B: "colspan", C: "width", D: "height" },
+        ans: "B",
+        explanation: "colspan gộp nhiều cột (ô) liên tiếp theo hàng ngang."
+      },
+      {
+        id: 122, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 15",
+        question: "Trong HTML, thuộc tính nào sau đây thiết lập khoảng cách giữa các ô trong bảng?",
+        options: { A: "border", B: "cellspacing", C: "cellpadding", D: "rowspan" },
+        ans: "B",
+        explanation: "cellspacing quy định khoảng cách giữa các ô trong bảng."
+      },
+      {
+        id: 123, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 16",
+        question: "Trong HTML, thuộc tính rowspan của thẻ <td> có chức năng nào sau đây?",
+        options: {
+          A: "Gộp ô theo hàng dọc",
+          B: "Gộp ô theo hàng ngang",
+          C: "Định dạng màu nền",
+          D: "Xóa đường viền bảng"
+        },
+        ans: "A",
+        explanation: "rowspan gộp nhiều hàng (ô) liên tiếp theo chiều dọc."
+      },
+      {
+        id: 124, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 17",
+        question: "Khi định dạng tạo khung bảng, thuộc tính nhỏ độ_dày của thuộc tính con border trong thuộc tính style được đặt theo",
+        options: { A: "%", B: "px", C: "mm", D: "pt" },
+        ans: "B",
+        explanation: "Độ dày viền trong CSS border thường dùng đơn vị px."
+      },
+      {
+        id: 125, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 18",
+        question: "Khi định dạng tạo khung bảng, thuộc tính nhỏ kiểu_viền của thuộc tính con border trong thuộc tính style không nhận giá trị nào sau đây?",
+        options: { A: "None", B: "Dotted", C: "Shadow", D: "Solid" },
+        ans: "C",
+        explanation: "Kiểu viền của border không có giá trị Shadow."
+      },
+      {
+        id: 126, lesson: "9F", lessonLabel: "Bài 9F", level: "NB", qNum: "Câu 19",
+        question: "Để định dạng màu nền cho bảng, em sử dụng thuộc tính nào?",
+        options: { A: "background", B: "color", C: "bgcolo.", D: "tablecolor" },
+        ans: "A",
+        explanation: "Thuộc tính CSS background thiết lập màu nền cho bảng."
+      },
+      {
+        id: 127, lesson: "9F", lessonLabel: "Bài 9F", level: "TH", qNum: "Câu 1",
+        question: "Trong HTML, thẻ <ul> có thể chứa thẻ nào sau đây?",
+        options: { A: "<ol>", B: "<li>", C: "<table>", D: "<tr>" },
+        ans: "B",
+        explanation: "Bên trong danh sách <ul> chứa các phần tử mục <li>."
+      },
+      {
+        id: 128, lesson: "9F", lessonLabel: "Bài 9F", level: "TH", qNum: "Câu 2",
+        question: "Trong HTML, thuộc tính type của thẻ <ul> không có giá trị nào sau đây?",
+        options: { A: "disc", B: "circle", C: "square", D: "number" },
+        ans: "D",
+        explanation: "Danh sách không thứ tự <ul> chỉ nhận disc, circle, square, none; không có giá trị number."
+      },
+      {
+        id: 129, lesson: "9F", lessonLabel: "Bài 9F", level: "TH", qNum: "Câu 3",
+        question: "Cho mã HTML sau: <ol start=\"2\"><li>Danh sách lớp</li><li>Môn học</li></ol>. Mục “Môn học” có số thứ tự nào sau đây khi hiển thị trên màn hình trình duyệt web?",
+        options: { A: "1", B: "2", C: "5", D: "3" },
+        ans: "D",
+        bookNote: "Sách khoanh nhầm B (2) rồi gạch sửa lại đúng D (3)",
+        editedOnBook: true,
+        explanation: "Danh sách bắt đầu từ 2 (start=\"2\"), nên mục thứ nhất 'Danh sách lớp' mang số 2 và mục thứ hai 'Môn học' mang số 3."
+      },
+      {
+        id: 130, lesson: "9F", lessonLabel: "Bài 9F", level: "TH", qNum: "Câu 4",
+        question: "Khi tạo danh sách, thuộc tính type được dùng để làm gì?",
+        options: {
+          A: "Xác định giá trị bắt đầu đánh số, nhận giá trị là các số nguyên.",
+          B: "Xác định kiểu danh sách.",
+          C: "Xác định kiểu kí tự đầu dòng.",
+          D: "Xác định kiểu đánh số, các kiểu đánh số là \"1\", \"A\", \"a\", \"I\" và \"i\"."
+        },
+        ans: "D",
+        explanation: "Với danh sách có thứ tự <ol>, thuộc tính type xác định kiểu đánh số gồm \"1\", \"A\", \"a\", \"I\" và \"i\"."
+      },
+      {
+        id: 131, lesson: "9F", lessonLabel: "Bài 9F", level: "TH", qNum: "Câu 5",
+        question: "Phát biểu nào sau đây đúng?",
+        options: {
+          A: "Để thêm tiêu đề cho bảng, ta sử dụng thẻ <caption>, ngay trước thẻ <table>.",
+          B: "Các dạng danh sách trong HTML cơ bản gồm danh sách có thứ tự và danh sách không có thứ tự.",
+          C: "Để chọn kí tự đầu dòng, ta thiết lập giá trị của đặc tính list-style-type trong thuộc tính style bằng một trong 4 giá trị disc, circle, square và none.",
+          D: "Sử dụng thuộc tính con length và height của thuộc tính style để điều chỉnh kích thước của bảng."
+        },
+        ans: "C",
+        explanation: "Thuộc tính CSS list-style-type nhận 4 giá trị disc, circle, square, none (thẻ <caption> phải đặt ngay sau thẻ mở <table>)."
+      },
+
+      // ==================== BÀI 10F: TẠO LIÊN KẾT (15 CÂU) ====================
+      {
+        id: 132, lesson: "10F", lessonLabel: "Bài 10F", level: "NB", qNum: "Câu 1",
+        question: "Trong HTML, thẻ nào được sử dụng để tạo siêu liên kết?",
+        options: { A: "<link>", B: "<a>", C: "<href>", D: "<url>" },
+        ans: "B",
+        explanation: "Thẻ <a> (Anchor) dùng để tạo siêu liên kết."
+      },
+      {
+        id: 133, lesson: "10F", lessonLabel: "Bài 10F", level: "NB", qNum: "Câu 2",
+        question: "Trong thẻ <a>, thuộc tính nào được sử dụng để xác định địa chỉ của tài nguyên được liên kết?",
+        options: { A: "src", B: "id", C: "href", D: "alt" },
+        ans: "C",
+        explanation: "Thuộc tính href (Hypertext Reference) chỉ định địa chỉ URL/đường dẫn đích của liên kết."
+      },
+      {
+        id: 134, lesson: "10F", lessonLabel: "Bài 10F", level: "NB", qNum: "Câu 3",
+        question: "Địa chỉ nào sau đây là một đường dẫn tuyệt đối?",
+        options: {
+          A: "thong_tin.html",
+          B: "images/logo.png",
+          C: "../index.html",
+          D: "https://www.nxbgd.vn/"
+        },
+        ans: "D",
+        explanation: "Đường dẫn tuyệt đối chứa đầy đủ giao thức (https://) và tên miền."
+      },
+      {
+        id: 135, lesson: "10F", lessonLabel: "Bài 10F", level: "NB", qNum: "Câu 4",
+        question: "Trong đường dẫn tương đối, kí hiệu nào được sử dụng để chuyển lên thư mục cha một cấp?",
+        options: { A: "./", B: "../", C: "//", D: "#" },
+        ans: "B",
+        explanation: "Kí hiệu ../ dùng để lùi ra thư mục cha một cấp."
+      },
+      {
+        id: 136, lesson: "10F", lessonLabel: "Bài 10F", level: "NB", qNum: "Câu 5",
+        question: "Trong cùng một trang web, đoạn mã nào tạo liên kết đến phần tử có thuộc tính id=\"lienhe\"?",
+        options: {
+          A: "<a href=\"lienhe\">Liên hệ</a>",
+          B: "<a href=\"#lienhe\">Liên hệ</a>",
+          C: "<a href=\".lienhe\">Liên hệ</a>",
+          D: "<a href=\"/lienhe\">Liên hệ</a>"
+        },
+        ans: "B",
+        explanation: "Liên kết nội trang tới một id sử dụng dấu thăng (#) trước tên id: href=\"#lienhe\"."
+      },
+      {
+        id: 137, lesson: "10F", lessonLabel: "Bài 10F", level: "TH", qNum: "Câu 6",
+        question: "Phát biểu nào mô tả đúng sự khác nhau giữa đường dẫn tuyệt đối và đường dẫn tương đối?",
+        options: {
+          A: "Đường dẫn tuyệt đối chỉ dùng cho hình ảnh, còn đường dẫn tương đối chỉ dùng cho văn bản.",
+          B: "Đường dẫn tuyệt đối chứa địa chỉ đầy đủ của tài nguyên, còn đường dẫn tương đối được xác định dựa trên vị trí của tệp hiện tại.",
+          C: "Đường dẫn tuyệt đối luôn ngắn hơn đường dẫn tương đối.",
+          D: "Đường dẫn tương đối luôn bắt đầu bằng https://."
+        },
+        ans: "B",
+        explanation: "Đường dẫn tương đối phụ thuộc vào vị trí thư mục chứa tệp HTML hiện tại, còn đường dẫn tuyệt đối ghi đầy đủ địa chỉ."
+      },
+      {
+        id: 138, lesson: "10F", lessonLabel: "Bài 10F", level: "TH", qNum: "Câu 7",
+        question: "Hai tệp index.html và thong_tin.html nằm trong cùng một thư mục. Đoạn mã nào tạo liên kết đúng từ tệp index.html đến tệp thong_tin.html?",
+        options: {
+          A: "<a href=\"../thong_tin.html\">Thông tin</a>",
+          B: "<a src=\"thong_tin.html\">Thông tin</a>",
+          C: "<a href=\"thong_tin.html\">Thông tin</a>",
+          D: "<a href=\"#thong_tin.html\">Thông tin</a>"
+        },
+        ans: "C",
+        explanation: "Khi hai tệp ở cùng thư mục, chỉ cần ghi trực tiếp tên tệp: href=\"thong_tin.html\"."
+      },
+      {
+        id: 139, lesson: "10F", lessonLabel: "Bài 10F", level: "TH", qNum: "Câu 8",
+        question: "Trong đường dẫn bai_tap/bai_tap_1.html, dấu gạch chéo / có ý nghĩa gì?",
+        options: {
+          A: "Phân cách tên thư mục và tên tệp.",
+          B: "Cho biết liên kết sẽ mở trong cửa sổ mới.",
+          C: "Cho biết đây là liên kết đến một vị trí trong cùng trang.",
+          D: "Thay thế cho thuộc tính href."
+        },
+        ans: "A",
+        explanation: "Dấu gạch chéo / phân tách các cấp thư mục và tên tệp tin trong đường dẫn."
+      },
+      {
+        id: 140, lesson: "10F", lessonLabel: "Bài 10F", level: "TH", qNum: "Câu 9",
+        question: "Vì sao giá trị của thuộc tính id nên là duy nhất trong một trang web?",
+        options: {
+          A: "Để trình duyệt xác định chính xác vị trí đích của liên kết.",
+          B: "Để văn bản liên kết luôn có màu xanh.",
+          C: "Để trang web tự động mở trong cửa sổ mới.",
+          D: "Để giảm kích thước của tệp HTML."
+        },
+        ans: "A",
+        explanation: "Mỗi id là định danh duy nhất giúp trình duyệt cuộn đến đúng phần tử đích."
+      },
+      {
+        id: 141, lesson: "10F", lessonLabel: "Bài 10F", level: "TH", qNum: "Câu 10",
+        question: "Đoạn mã <a href=\"thong_tin.html\"><img src=\"images/logo.png\" alt=\"Thông tin\"></a> có tác dụng gì?",
+        options: {
+          A: "Chèn ảnh nhưng không tạo liên kết.",
+          B: "Tạo liên kết từ trang thong_tin.html đến ảnh logo.png.",
+          C: "Biến ảnh logo.png thành liên kết đến trang thong_tin.html.",
+          D: "Đặt ảnh logo.png làm nền của trang thong_tin.html."
+        },
+        ans: "C",
+        explanation: "Đặt thẻ <img> bên trong cặp thẻ <a>...</a> biến hình ảnh thành nút liên kết tới thong_tin.html."
+      },
+      {
+        id: 142, lesson: "10F", lessonLabel: "Bài 10F", level: "VD", qNum: "Câu 11",
+        question: "Tệp index.html nằm trong thư mục web, còn tệp bai_tap_1.html nằm trong thư mục con web/bai_tap. Đoạn mã nào tạo liên kết đúng từ index.html đến bai_tap_1.html?",
+        options: {
+          A: "<a href=\"../bai_tap_1.html\">Bài tập 1</a>",
+          B: "<a href=\"bai_tap/bai_tap_1.html\">Bài tập 1</a>",
+          C: "<a href=\"bai_tap_1.html\">Bài tập 1</a>",
+          D: "<a href=\"#bai_tap/bai_tap_1.html\">Bài tập 1</a>"
+        },
+        ans: "B",
+        explanation: "Từ thư mục web đi vào thư mục con bai_tap rồi tới tệp bai_tap_1.html: bai_tap/bai_tap_1.html."
+      },
+      {
+        id: 143, lesson: "10F", lessonLabel: "Bài 10F", level: "VD", qNum: "Câu 12",
+        question: "Tệp bai_tap_1.html nằm trong thư mục web/bai_tap, còn tệp index.html nằm trong thư mục web. Đoạn mã nào tạo liên kết đúng từ bai_tap_1.html về index.html?",
+        options: {
+          A: "<a href=\"index.html\">Trang chủ</a>",
+          B: "<a href=\"../index.html\">Trang chủ</a>",
+          C: "<a href=\"../../index.html\">Trang chủ</a>",
+          D: "<a href=\"#index.html\">Trang chủ</a>"
+        },
+        ans: "B",
+        explanation: "Từ web/bai_tap lùi ra một cấp thư mục cha (web) bằng ../ để gặp index.html: ../index.html."
+      },
+      {
+        id: 144, lesson: "10F", lessonLabel: "Bài 10F", level: "VD", qNum: "Câu 13",
+        question: "Tệp index.html nằm trong thư mục web, còn tệp on_tap.html nằm trong thư mục web/bai_tap/on_tap. Đường dẫn tương đối nào được viết đúng trong tệp index.html?",
+        options: {
+          A: "on_tap/on_tap.html",
+          B: "bai_tap/on_tap/on_tap.html",
+          C: "../bai_tap/on_tap/on_tap.html",
+          D: "on_tap.html"
+        },
+        ans: "B",
+        bookNote: "Sách khoanh nhầm C (../bai_tap/...) rồi gạch sửa lại đúng B (bai_tap/on_tap/on_tap.html)",
+        editedOnBook: true,
+        explanation: "Tệp index.html đang ở sẵn thư mục gốc web nên đi thẳng vào bai_tap/on_tap/on_tap.html (không dùng ../)."
+      },
+      {
+        id: 145, lesson: "10F", lessonLabel: "Bài 10F", level: "VD", qNum: "Câu 14",
+        question: "Trong một trang web có tiêu đề được viết là <h2 id=\"lichhoatdong\">Lịch hoạt động</h2>. Đoạn mã nào tạo liên kết đến tiêu đề này?",
+        options: {
+          A: "<a href=\"lichhoatdong\">Xem lịch hoạt động</a>",
+          B: "<a id=\"#lichhoatdong\">Xem lịch hoạt động</a>",
+          C: "<a href=\"#lichhoatdong\">Xem lịch hoạt động</a>",
+          D: "<a src=\"#lichhoatdong\">Xem lịch hoạt động</a>"
+        },
+        ans: "C",
+        explanation: "Dùng thuộc tính href=\"#lichhoatdong\" để trỏ đến thẻ có id=\"lichhoatdong\"."
+      },
+      {
+        id: 146, lesson: "10F", lessonLabel: "Bài 10F", level: "VD", qNum: "Câu 15",
+        question: "Đoạn mã nào tạo liên kết để khi người dùng nháy vào dòng chữ “Gửi thư”, ứng dụng thư điện tử được mở với địa chỉ người nhận là clb@school.edu.vn?",
+        options: {
+          A: "<a href=\"email:clb@school.edu.vn\">Gửi thư</a>",
+          B: "<a href=\"mailto:clb@school.edu.vn\">Gửi thư</a>",
+          C: "<a src=\"mailto:clb@school.edu.vn\">Gửi thư</a>",
+          D: "<a href=\"#clb@school.edu.vn\">Gửi thư</a>"
+        },
+        ans: "B",
+        explanation: "Tiền tố mailto: trong thuộc tính href mở trình gửi email mặc định tới địa chỉ chỉ định."
+      },
+
+      // ==================== BÀI 11F: CHÈN TỆP TIN ĐA PHƯƠNG TIỆN VÀ KHUNG NỘI TUYẾN (15 CÂU) ====================
+      {
+        id: 147, lesson: "11F", lessonLabel: "Bài 11F", level: "NB", qNum: "Câu 1",
+        question: "Thẻ HTML nào được sử dụng để chèn hình ảnh vào trang web?",
+        options: { A: "<image>", B: "<picture>", C: "<img>", D: "<media>" },
+        ans: "C",
+        explanation: "Thẻ <img> dùng để nhúng hình ảnh vào trang web."
+      },
+      {
+        id: 148, lesson: "11F", lessonLabel: "Bài 11F", level: "NB", qNum: "Câu 2",
+        question: "Trong thẻ <img>, thuộc tính nào xác định đường dẫn đến tệp ảnh?",
+        options: { A: "href", B: "src", C: "target", D: "controls" },
+        ans: "B",
+        explanation: "Thuộc tính src (Source) chỉ định đường dẫn tới tệp hình ảnh."
+      },
+      {
+        id: 149, lesson: "11F", lessonLabel: "Bài 11F", level: "NB", qNum: "Câu 3",
+        question: "Thẻ HTML nào được sử dụng để chèn tệp âm thanh vào trang web?",
+        options: { A: "<sound>", B: "<music>", C: "<audio>", D: "<voice>" },
+        ans: "C",
+        explanation: "Thẻ <audio> dùng để chèn tệp âm thanh vào trang web."
+      },
+      {
+        id: 150, lesson: "11F", lessonLabel: "Bài 11F", level: "NB", qNum: "Câu 4",
+        question: "Thuộc tính nào làm xuất hiện các nút phát, tạm dừng và điều chỉnh âm lượng cho tệp âm thanh hoặc video?",
+        options: { A: "poster", B: "controls", C: "alt", D: "target" },
+        ans: "B",
+        explanation: "Thuộc tính controls hiển thị thanh điều khiển phát/tạm dừng/âm lượng."
+      },
+      {
+        id: 151, lesson: "11F", lessonLabel: "Bài 11F", level: "NB", qNum: "Câu 5",
+        question: "Thẻ HTML nào được sử dụng để hiển thị một trang web khác bên trong trang web hiện tại?",
+        options: { A: "<frame>", B: "<object>", C: "<iframe>", D: "<webpage>" },
+        ans: "C",
+        explanation: "Thẻ <iframe> (Inline Frame) tạo khung nội tuyến nhúng một trang web khác."
+      },
+      {
+        id: 152, lesson: "11F", lessonLabel: "Bài 11F", level: "TH", qNum: "Câu 6",
+        question: "Thuộc tính alt trong thẻ <img> có tác dụng chính nào?",
+        options: {
+          A: "Làm ảnh tự động phóng to.",
+          B: "Cung cấp văn bản thay thế khi ảnh không hiển thị và hỗ trợ khả năng tiếp cận.",
+          C: "Tạo liên kết từ ảnh đến trang khác.",
+          D: "Chuyển đổi định dạng của tệp ảnh."
+        },
+        ans: "B",
+        explanation: "Thuộc tính alt hiển thị mô tả bằng chữ khi ảnh bị lỗi đường dẫn và hỗ trợ trình đọc màn hình."
+      },
+      {
+        id: 153, lesson: "11F", lessonLabel: "Bài 11F", level: "TH", qNum: "Câu 7",
+        question: "Một ảnh có kích thước gốc 720 × 450 pixel. Nếu chỉ đặt thuộc tính width=\"600\" và giữ nguyên tỉ lệ ảnh, chiều cao hiển thị sẽ là bao nhiêu?",
+        options: { A: "350 pixel.", B: "375 pixel.", C: "400 pixel.", D: "450 pixel." },
+        ans: "B",
+        explanation: "Chiều cao giữ nguyên tỉ lệ: 450 × (600 / 720) = 450 × (5/6) = 375 pixel."
+      },
+      {
+        id: 154, lesson: "11F", lessonLabel: "Bài 11F", level: "TH", qNum: "Câu 8",
+        question: "Vì sao có thể đặt nhiều thẻ <source> bên trong thẻ <video>?",
+        options: {
+          A: "Để video được phát nhiều lần cùng lúc.",
+          B: "Để trình duyệt lựa chọn định dạng video mà nó hỗ trợ.",
+          C: "Để tự động tạo phụ đề cho video.",
+          D: "Để video được hiển thị trong nhiều khung nội tuyến."
+        },
+        ans: "B",
+        explanation: "Cung cấp nhiều định dạng (mp4, webm, ogg) qua các thẻ <source> giúp trình duyệt chọn định dạng tương thích nhất."
+      },
+      {
+        id: 155, lesson: "11F", lessonLabel: "Bài 11F", level: "TH", qNum: "Câu 9",
+        question: "Thuộc tính poster của thẻ <video> được sử dụng để làm gì?",
+        options: {
+          A: "Xác định hình ảnh hiển thị trước khi video được phát.",
+          B: "Làm video tự động phát khi mở trang.",
+          C: "Tạo văn bản thay thế cho video.",
+          D: "Xác định địa chỉ của trang web được nhúng."
+        },
+        ans: "A",
+        explanation: "poster quy định ảnh đại diện (thumbnail) hiển thị khi người dùng chưa nhấn phát video."
+      },
+      {
+        id: 156, lesson: "11F", lessonLabel: "Bài 11F", level: "TH", qNum: "Câu 10",
+        question: "Phát biểu nào mô tả đúng về thẻ <iframe>?",
+        options: {
+          A: "Thẻ <iframe> chỉ có thể hiển thị hình ảnh.",
+          B: "Thẻ <iframe> dùng để nhập dữ liệu vào biểu mẫu.",
+          C: "Thẻ <iframe> cho phép hiển thị một tài nguyên web khác bên trong trang hiện tại.",
+          D: "Nội dung trong <iframe> luôn trở thành một phần của mã HTML trang chính."
+        },
+        ans: "C",
+        explanation: "<iframe> nhúng một tài liệu HTML hoặc tài nguyên web độc lập vào trong khung của trang hiện tại."
+      },
+      {
+        id: 157, lesson: "11F", lessonLabel: "Bài 11F", level: "VD", qNum: "Câu 11",
+        question: "Đoạn mã nào chèn ảnh logo.png nằm trong thư mục images, đặt văn bản thay thế là “Logo câu lạc bộ” và chiều rộng hiển thị là 300 pixel?",
+        options: {
+          A: "<img href=\"images/logo.png\" alt=\"Logo câu lạc bộ\" width=\"300\">",
+          B: "<img src=\"images/logo.png\" alt=\"Logo câu lạc bộ\" width=\"300\">",
+          C: "<image src=\"images/logo.png\" text=\"Logo câu lạc bộ\" width=\"300\">",
+          D: "<img src=\"images/logo.png\" target=\"Logo câu lạc bộ\" height=\"300\">"
+        },
+        ans: "B",
+        explanation: "Dùng thẻ <img> với đầy đủ các thuộc tính src, alt và width."
+      },
+      {
+        id: 158, lesson: "11F", lessonLabel: "Bài 11F", level: "VD", qNum: "Câu 12",
+        question: "Đoạn mã nào cung cấp hai định dạng video để trình duyệt có thể lựa chọn định dạng được hỗ trợ?",
+        options: {
+          A: "<video controls><source src=\"gioithieu.mp4\" type=\"video/mp4\"><source src=\"gioithieu.webm\" type=\"video/webm\"></video>",
+          B: "<video href=\"gioithieu.mp4, gioithieu.webm\"></video>",
+          C: "<audio src=\"gioithieu.mp4\"><img src=\"gioithieu.webm\"></audio>",
+          D: "<video alt=\"gioithieu.mp4\" target=\"gioithieu.webm\"></video>"
+        },
+        ans: "A",
+        explanation: "Đặt hai thẻ <source> bên trong cặp thẻ <video controls>...</video>."
+      },
+      {
+        id: 159, lesson: "11F", lessonLabel: "Bài 11F", level: "VD", qNum: "Câu 13",
+        question: "Đoạn mã nào chèn trang the_thao.html vào một khung có chiều rộng 600 pixel và chiều cao 400 pixel?",
+        options: {
+          A: "<iframe href=\"the_thao.html\" width=\"600\" height=\"400\"></iframe>",
+          B: "<iframe src=\"the_thao.html\" width=\"600\" height=\"400\"></iframe>",
+          C: "<frame src=\"the_thao.html\" size=\"600x400\"></frame>",
+          D: "<img src=\"the_thao.html\" width=\"600\" height=\"400\">"
+        },
+        ans: "B",
+        explanation: "Thẻ <iframe> sử dụng thuộc tính src để chỉ định trang web cần nhúng cùng width và height."
+      },
+      {
+        id: 160, lesson: "11F", lessonLabel: "Bài 11F", level: "VD", qNum: "Câu 14",
+        question: "Một trang web có khung nội tuyến được khai báo là <iframe name=\"khungnoidung\" width=\"600\" height=\"400\"></iframe>. Liên kết nào sẽ mở trang nghe_thuat.html trong khung này?",
+        options: {
+          A: "<a href=\"nghe_thuat.html\" target=\"khungnoidung\">Nghệ thuật</a>",
+          B: "<a src=\"nghe_thuat.html\" href=\"khungnoidung\">Nghệ thuật</a>",
+          C: "<a href=\"#khungnoidung\" src=\"nghe_thuat.html\">Nghệ thuật</a>",
+          D: "<a target=\"nghe_thuat.html\" href=\"khungnoidung\">Nghệ thuật</a>"
+        },
+        ans: "A",
+        explanation: "Thuộc tính target=\"khungnoidung\" trên thẻ <a> trỏ tới thuộc tính name=\"khungnoidung\" của <iframe>."
+      },
+      {
+        id: 161, lesson: "11F", lessonLabel: "Bài 11F", level: "VD", qNum: "Câu 15",
+        question: "Đoạn mã <img src=\"images/hoatdong.png\" alt=\"Hoạt động câu lạc bộ\"> không hiển thị được ảnh. Nội dung nào cần được kiểm tra trước tiên?",
+        options: {
+          A: "Đường dẫn, tên tệp, phần mở rộng và vị trí thực tế của tệp ảnh.",
+          B: "Số lượng đoạn văn trong trang web.",
+          C: "Màu chữ của tiêu đề trang.",
+          D: "Trang web có sử dụng biểu mẫu hay không."
+        },
+        ans: "A",
+        explanation: "Lỗi ảnh không hiển thị phổ biến nhất là sai đường dẫn thư mục, sai tên tệp hoặc phần mở rộng (.png/.jpg)."
+      }
+    ];
+
+    // =========================================================================
+    // 5. DỮ LIỆU PHẦN II: TRẮC NGHIỆM ĐÚNG / SAI (2 CÂU - 8 Ý: BÀI 7F & BÀI 8F)
+    // =========================================================================
+    const PART2_QUESTIONS = [
+      {
+        id: "P2_1",
+        lesson: "7F",
+        lessonLabel: "Bài 7F (tr.116)",
+        qNum: "Câu 1",
+        passage: "Mỗi tệp HTML bao gồm nhiều phần tử HTML, các phần tử HTML có thể lồng nhau.",
+        items: [
+          {
+            key: "a",
+            text: "Phần tử <meta> nằm trong phần tử <body> và được dùng để mô tả các thông tin bổ sung của trang web như cách mã hoá Unicode, từ khoá dùng để tìm kiếm trang, tên tác giả trang web.",
+            ans: false,
+            bookAns: false,
+            explain: "SAI. Phần tử <meta> phải nằm bên trong phần tử <head>, không nằm trong <body>."
+          },
+          {
+            key: "b",
+            text: "Trong sơ đồ hình cây HTML, phần tử <html> là phần tử gốc (root).",
+            ans: true,
+            bookAns: true,
+            explain: "ĐÚNG. Phần tử <html> bao bọc toàn bộ tài liệu và là nút gốc (root) của cây cấu trúc HTML."
+          },
+          {
+            key: "c",
+            text: "Nhóm các thẻ định dạng văn bản thường dùng là các thẻ tiêu đề theo thứ tự tăng cấp dần là <h1>, <h2>, <h3>, <h4>, <h5>, <h6>.",
+            ans: false,
+            bookAns: false,
+            explain: "SAI. Các thẻ tiêu đề từ <h1> đến <h6> có kích thước và mức độ ưu tiên GIẢM dần (<h1> lớn nhất, <h6> nhỏ nhất)."
+          },
+          {
+            key: "d",
+            text: "Phần tử <title> nằm trong phần tử <head> và được dùng để mô tả tên của trang web.",
+            ans: true,
+            bookAns: true,
+            explain: "ĐÚNG. <title> đặt trong <head> để khai báo tiêu đề trang web hiển thị trên thanh tiêu đề/tab trình duyệt."
+          }
+        ]
+      },
+      {
+        id: "P2_2",
+        lesson: "8F",
+        lessonLabel: "Bài 8F (tr.119)",
+        qNum: "Câu 1",
+        passage: "Thuộc tính của thẻ có tác dụng bổ sung thông tin, làm rõ các điều khiển được thẻ chỉ định.",
+        items: [
+          {
+            key: "a",
+            text: "Mỗi thẻ HTML đều phải có thuộc tính.",
+            ans: false,
+            bookAns: false,
+            explain: "SAI. Thuộc tính là thành phần tùy chọn bổ sung thông tin; nhiều thẻ như <p>, <br>, <hr> có thể dùng mà không cần thuộc tính."
+          },
+          {
+            key: "b",
+            text: "Cú pháp để xác định thuộc tính: tên_thuộc_tính=\"giá trị\".",
+            ans: true,
+            bookAns: true,
+            explain: "ĐÚNG. Mỗi thuộc tính trong thẻ mở HTML được viết theo cú pháp tên_thuộc_tính=\"giá trị\"."
+          },
+          {
+            key: "c",
+            text: "Thuộc tính có thể nằm trong thẻ kết thúc.",
+            ans: false,
+            bookAns: false,
+            explain: "SAI. Thuộc tính chỉ được khai báo bên trong thẻ bắt đầu (thẻ mở), tuyệt đối không đặt trong thẻ đóng."
+          },
+          {
+            key: "d",
+            text: "Trong trường hợp thẻ có nhiều hơn một thuộc tính thì các thuộc tính được ngăn cách bởi dấu cách.",
+            ans: true,
+            bookAns: true,
+            explain: "ĐÚNG. Các thuộc tính trong cùng một thẻ mở HTML được ngăn cách nhau bởi dấu cách (khoảng trắng)."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 6. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ AN TOÀN (SAFESTORAGE)
+    // =========================================================================
+    const STORAGE_KEY = "tin12_phunhuan_106_123_v1";
+
+    let state = {
+      activeTab: "part1", // 'part1' | 'part2' | 'full' | 'review'
+      mode: "practice",   // 'practice' | 'exam'
+      lessonFilter: "all",
+      levelFilter: "all",
+      shuffled: false,
+      onlyWrong: false,
+      customIds: null,    // Dùng khi lọc riêng 9 câu cần lưu ý từ Tab 4
+      answersP1: {},      // { [id]: 'A'|'B'|'C'|'D' }
+      answersP2: {},      // { [p2Id]: { a: true|false, ... } }
+      examSubmitted: false,
+      examSecondsLeft: 50 * 60,
+      examElapsed: 0,
+      currentIndex: 0
+    };
+
+    let shuffledOrderP1 = PART1_QUESTIONS.map(q => q.id);
+    let timerInterval = null;
+
+    function loadSavedState() {
+      const raw = safeStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.answersP1 = parsed.answersP1 || {};
+          state.answersP2 = parsed.answersP2 || {};
+          state.lessonFilter = parsed.lessonFilter || "all";
+          state.levelFilter = parsed.levelFilter || "all";
+        }
+      } catch (e) {
+        // Bỏ qua nếu dữ liệu lưu bị hỏng
+      }
+    }
+
+    function saveState() {
+      try {
+        safeStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answersP1: state.answersP1,
+          answersP2: state.answersP2,
+          lessonFilter: state.lessonFilter,
+          levelFilter: state.levelFilter
+        }));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 7. LẤY DANH SÁCH CÂU HỎI HIỆN HÀNH THEO TAB & BỘ LỌC
+    // =========================================================================
+    function getFilteredP1Questions() {
+      let baseList = state.shuffled
+        ? shuffledOrderP1.map(id => PART1_QUESTIONS.find(q => q.id === id)).filter(Boolean)
+        : [...PART1_QUESTIONS];
+
+      if (Array.isArray(state.customIds) && state.customIds.length > 0) {
+        baseList = baseList.filter(q => state.customIds.includes(q.id));
+      } else {
+        if (state.lessonFilter !== "all") {
+          baseList = baseList.filter(q => q.lesson === state.lessonFilter);
+        }
+        if (state.levelFilter !== "all") {
+          baseList = baseList.filter(q => q.level === state.levelFilter);
+        }
+      }
+
+      if (state.onlyWrong) {
+        baseList = baseList.filter(q => {
+          const picked = state.answersP1[q.id];
+          return picked !== undefined && picked !== q.ans;
+        });
+      }
+      return baseList;
+    }
+
+    function getFilteredP2Questions() {
+      let list = [...PART2_QUESTIONS];
+      if (state.onlyWrong) {
+        list = list.filter(q => {
+          const ansObj = state.answersP2[q.id] || {};
+          return q.items.some(it => ansObj[it.key] !== undefined && ansObj[it.key] !== it.ans);
+        });
+      }
+      return list;
+    }
+
+    function getCurrentItemsForNav() {
+      if (state.activeTab === "part1") {
+        return getFilteredP1Questions().map((q, idx) => ({
+          type: "P1",
+          id: q.id,
+          domId: "qcard-p1-" + q.id,
+          label: String(idx + 1),
+          answered: state.answersP1[q.id] !== undefined,
+          isCorrect: state.answersP1[q.id] === q.ans
+        }));
+      }
+      if (state.activeTab === "part2") {
+        const items = [];
+        getFilteredP2Questions().forEach((q, qIdx) => {
+          const ansObj = state.answersP2[q.id] || {};
+          q.items.forEach(it => {
+            items.push({
+              type: "P2",
+              id: q.id + "_" + it.key,
+              domId: "qcard-p2-" + q.id,
+              label: (qIdx + 1) + it.key,
+              answered: ansObj[it.key] !== undefined,
+              isCorrect: ansObj[it.key] === it.ans
+            });
+          });
+        });
+        return items;
+      }
+      if (state.activeTab === "full") {
+        const p1 = getFilteredP1Questions().map((q, idx) => ({
+          type: "P1",
+          id: q.id,
+          domId: "qcard-p1-" + q.id,
+          label: String(idx + 1),
+          answered: state.answersP1[q.id] !== undefined,
+          isCorrect: state.answersP1[q.id] === q.ans
+        }));
+        const p2 = [];
+        getFilteredP2Questions().forEach((q, qIdx) => {
+          const ansObj = state.answersP2[q.id] || {};
+          q.items.forEach(it => {
+            p2.push({
+              type: "P2",
+              id: q.id + "_" + it.key,
+              domId: "qcard-p2-" + q.id,
+              label: "II." + (qIdx + 1) + it.key,
+              answered: ansObj[it.key] !== undefined,
+              isCorrect: ansObj[it.key] === it.ans
+            });
+          });
+        });
+        return p1.concat(p2);
+      }
+      return [];
+    }
+
+    // =========================================================================
+    // 8. ĐIỀU KHIỂN TAB, CHẾ ĐỘ & BỘ LỌC
+    // =========================================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      state.currentIndex = 0;
+      if (tabName !== "part1") {
+        state.customIds = null;
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+      const activeBtn = document.getElementById("tab-" + tabName);
+      if (activeBtn) activeBtn.classList.add("active");
+
+      const isReview = tabName === "review";
+      document.getElementById("controlBar").classList.toggle("hidden", isReview);
+      document.getElementById("quizWorkspace").classList.toggle("hidden", isReview);
+      document.getElementById("mobileStickyBar").classList.toggle("hidden", isReview);
+      document.getElementById("reviewSection").classList.toggle("show", isReview);
+
+      if (isReview) {
+        document.getElementById("scoreSummaryCard").classList.remove("show");
+        renderReviewTables();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      document.getElementById("filterBar").classList.toggle("hidden", tabName !== "part1");
+      updateFilterPillsUI();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      state.examSubmitted = false;
+      state.onlyWrong = false;
+      updateOnlyWrongUI();
+
+      document.getElementById("mode-practice").classList.toggle("active", newMode === "practice");
+      document.getElementById("mode-exam").classList.toggle("active", newMode === "exam");
+
+      const examBanner = document.getElementById("examBanner");
+      const timerBox = document.getElementById("timerBox");
+
+      if (newMode === "exam") {
+        state.examSecondsLeft = 50 * 60;
+        state.examElapsed = 0;
+        examBanner.classList.add("show");
+        timerBox.classList.add("show");
+        document.getElementById("btnSubmitExam").classList.remove("hidden");
+        document.getElementById("examStatusText").innerHTML =
+          'Đang ở chế độ <strong>Thi thử (50 phút)</strong>. Đáp án được ẩn cho đến khi bạn bấm Nộp bài.';
+        document.getElementById("scoreSummaryCard").classList.remove("show");
+        startTimer();
+        showToast("Đã bật chế độ Thi thử! Đồng hồ 50 phút bắt đầu.");
+      } else {
+        stopTimer();
+        examBanner.classList.remove("show");
+        timerBox.classList.remove("show");
+        document.getElementById("scoreSummaryCard").classList.remove("show");
+        showToast("Chuyển sang Luyện tập: chọn đáp án sẽ chấm ngay.");
+      }
+
+      renderAll();
+    }
+
+    function setLessonFilter(lesson) {
+      state.customIds = null;
+      state.lessonFilter = lesson;
+      state.currentIndex = 0;
+      saveState();
+      updateFilterPillsUI();
+      renderAll();
+    }
+
+    function setLevelFilter(level) {
+      state.customIds = null;
+      state.levelFilter = level;
+      state.currentIndex = 0;
+      saveState();
+      updateFilterPillsUI();
+      renderAll();
+    }
+
+    let isFilterCollapsed = false;
+    function toggleFilterCollapse() {
+      isFilterCollapsed = !isFilterCollapsed;
+      const bodyWrap = document.getElementById("filterBodyWrap");
+      const btn = document.getElementById("btnToggleFilter");
+      bodyWrap.classList.toggle("hidden", isFilterCollapsed);
+      btn.textContent = isFilterCollapsed ? "Mở bộ lọc ▼" : "Thu gọn ▲";
+    }
+
+    function updateFilterPillsUI() {
+      document.querySelectorAll(".lesson-pill").forEach(btn => {
+        btn.classList.toggle("active", !state.customIds && btn.dataset.lesson === state.lessonFilter);
+      });
+      document.querySelectorAll(".level-pill").forEach(btn => {
+        btn.classList.toggle("active", !state.customIds && btn.dataset.level === state.levelFilter);
+      });
+    }
+
+    function toggleShuffle() {
+      state.shuffled = !state.shuffled;
+      if (state.shuffled) {
+        const arr = PART1_QUESTIONS.map(q => q.id);
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        shuffledOrderP1 = arr;
+        showToast("Đã xáo trộn ngẫu nhiên thứ tự câu hỏi!");
+      } else {
+        shuffledOrderP1 = PART1_QUESTIONS.map(q => q.id);
+        showToast("Đã khôi phục thứ tự câu hỏi gốc theo sách.");
+      }
+      document.getElementById("btnShuffle").classList.toggle("active-indigo", state.shuffled);
+      renderAll();
+    }
+
+    function toggleOnlyWrong() {
+      state.onlyWrong = !state.onlyWrong;
+      updateOnlyWrongUI();
+      renderAll();
+    }
+
+    function updateOnlyWrongUI() {
+      const btn = document.getElementById("btnOnlyWrong");
+      const txt = document.getElementById("btnOnlyWrongText");
+      btn.classList.toggle("active-rose", state.onlyWrong);
+      txt.textContent = state.onlyWrong ? "📋 Hiện lại tất cả câu hỏi" : "🎯 Chỉ luyện câu làm sai";
+    }
+
+    // =========================================================================
+    // 9. ĐỒNG HỒ THI THỬ & CHẤM ĐIỂM CHUẨN THPT
+    // =========================================================================
+    function startTimer() {
+      stopTimer();
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (state.examSubmitted) {
+          stopTimer();
+          return;
+        }
+        state.examSecondsLeft--;
+        state.examElapsed++;
+        updateTimerUI();
+        if (state.examSecondsLeft <= 0) {
+          stopTimer();
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+    }
+
+    function updateTimerUI() {
+      document.getElementById("timerDisplay").textContent = formatTime(state.examSecondsLeft);
+    }
+
+    function calcPart2ItemScore(correctCount) {
+      if (correctCount === 1) return 0.1;
+      if (correctCount === 2) return 0.25;
+      if (correctCount === 3) return 0.5;
+      if (correctCount === 4) return 1.0;
+      return 0;
+    }
+
+    function submitExam(autoTimeUp = false) {
+      state.examSubmitted = true;
+      stopTimer();
+      document.getElementById("btnSubmitExam").classList.add("hidden");
+      document.getElementById("examStatusText").innerHTML = autoTimeUp
+        ? "⏰ <strong>Hết giờ làm bài!</strong> Hệ thống đã tự động thu bài và chấm điểm."
+        : "✅ <strong>Đã nộp bài!</strong> Xem bảng điểm và giải thích chi tiết bên dưới.";
+
+      // Tính điểm theo cấu trúc hiện hành
+      const p1List = state.activeTab === "part2" ? [] : getFilteredP1Questions();
+      const p2List = state.activeTab === "part1" ? [] : getFilteredP2Questions();
+
+      let p1Correct = 0;
+      let p1Wrong = 0;
+      let p1Unanswered = 0;
+
+      // Thống kê theo từng bài
+      const lessonStats = {};
+      p1List.forEach(q => {
+        if (!lessonStats[q.lesson]) {
+          lessonStats[q.lesson] = { label: q.lessonLabel, total: 0, correct: 0 };
+        }
+        lessonStats[q.lesson].total++;
+        const picked = state.answersP1[q.id];
+        if (picked === undefined) {
+          p1Unanswered++;
+        } else if (picked === q.ans) {
+          p1Correct++;
+          lessonStats[q.lesson].correct++;
+        } else {
+          p1Wrong++;
+        }
+      });
+
+      let p2ScoreRaw = 0;
+      let p2CorrectIdeas = 0;
+      p2List.forEach(q => {
+        const ansObj = state.answersP2[q.id] || {};
+        let c = 0;
+        q.items.forEach(it => {
+          if (ansObj[it.key] === it.ans) {
+            c++;
+            p2CorrectIdeas++;
+          }
+        });
+        p2ScoreRaw += calcPart2ItemScore(c);
+      });
+
+      // Quy đổi thang 10
+      let finalScore10 = 0;
+      if (state.activeTab === "part1") {
+        finalScore10 = p1List.length > 0 ? (p1Correct / p1List.length) * 10 : 0;
+      } else if (state.activeTab === "part2") {
+        finalScore10 = p2List.length > 0 ? (p2ScoreRaw / p2List.length) * 10 : 0;
+      } else {
+        // Đề tổng hợp: Phần I chiếm 8.0 điểm, Phần II chiếm 2.0 điểm (mỗi câu Đ/S tối đa 1.0đ)
+        const s1 = p1List.length > 0 ? (p1Correct / p1List.length) * 8.0 : 0;
+        const s2 = p2ScoreRaw;
+        finalScore10 = s1 + s2;
+      }
+
+      document.getElementById("scoreHeadline").textContent =
+        "Tổng điểm: " + finalScore10.toFixed(2) + " / 10.00 điểm";
+      document.getElementById("scoreSubtext").textContent =
+        "Thời gian hoàn thành: " + formatTime(state.examElapsed);
+
+      let cardsHTML = "";
+      if (p1List.length > 0) {
+        cardsHTML += `
+          <div class="stat-box green">
+            <div class="stat-label">Phần I làm đúng</div>
+            <div class="stat-val">${p1Correct} / ${p1List.length} câu</div>
+          </div>
+          <div class="stat-box red">
+            <div class="stat-label">Phần I sai / bỏ trống</div>
+            <div class="stat-val">${p1Wrong} sai • ${p1Unanswered} trống</div>
+          </div>
+        `;
+      }
+      if (p2List.length > 0) {
+        cardsHTML += `
+          <div class="stat-box blue">
+            <div class="stat-label">Phần II Đúng/Sai</div>
+            <div class="stat-val">${p2CorrectIdeas} / ${p2List.length * 4} ý (${p2ScoreRaw.toFixed(2)}đ)</div>
+          </div>
+        `;
+      }
+      document.getElementById("scoreBreakdownGrid").innerHTML = cardsHTML;
+
+      // Bảng thống kê từng bài nếu có nhiều bài
+      const lessonKeys = Object.keys(lessonStats);
+      if (lessonKeys.length > 1) {
+        let rows = lessonKeys.map(k => {
+          const st = lessonStats[k];
+          const pct = Math.round((st.correct / st.total) * 100);
+          return `<div style="display:flex; justify-content:space-between; padding:6px 10px; border-bottom:1px solid #e2e8f0; font-size:13px;">
+            <strong>${st.label}</strong>
+            <span><strong>${st.correct}/${st.total}</strong> câu (${pct}%)</span>
+          </div>`;
+        }).join("");
+        document.getElementById("lessonBreakdownWrap").innerHTML = `
+          <div style="border:1px solid #cbd5e1; border-radius:12px; overflow:hidden; background:#f8fafc;">
+            <div style="background:#e2e8f0; padding:6px 10px; font-size:12px; font-weight:800;">Thống kê kết quả theo từng bài học:</div>
+            ${rows}
+          </div>
+        `;
+      } else {
+        document.getElementById("lessonBreakdownWrap").innerHTML = "";
+      }
+
+      document.getElementById("scoreSummaryCard").classList.add("show");
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 10. CHỌN ĐÁP ÁN PHẦN I & PHẦN II
+    // =========================================================================
+    function selectP1Option(qId, optKey) {
+      if (state.mode === "exam" && state.examSubmitted) {
+        showToast("Bài thi đã nộp. Bấm 'Làm lại' để thực hiện lượt mới.");
+        return;
+      }
+      state.answersP1[qId] = optKey;
+      saveState();
+      renderAll();
+    }
+
+    function selectP2Choice(p2Id, itemKey, boolVal) {
+      if (state.mode === "exam" && state.examSubmitted) {
+        showToast("Bài thi đã nộp. Bấm 'Làm lại' để thực hiện lượt mới.");
+        return;
+      }
+      if (!state.answersP2[p2Id]) {
+        state.answersP2[p2Id] = {};
+      }
+      state.answersP2[p2Id][itemKey] = boolVal;
+      saveState();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 11. RENDER GIAO DIỆN CÂU HỎI & LƯỚI ĐIỀU HƯỚNG
+    // =========================================================================
+    function renderAll() {
+      const container = document.getElementById("questionsContainer");
+      const showResult = (state.mode === "practice") || (state.mode === "exam" && state.examSubmitted);
+
+      let html = "";
+      let displayCounter = 0;
+
+      // Thông báo nếu đang lọc riêng 9 câu cần lưu ý từ Tab 4
+      if (Array.isArray(state.customIds) && state.customIds.length > 0 && state.activeTab === "part1") {
+        html += `
+          <div style="background:#fff1f2; border:1.5px solid #fda4af; border-radius:14px; padding:12px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+            <div style="font-size:13.5px; color:#881337;">
+              🎯 Đang luyện riêng <strong>${state.customIds.length} câu cần lưu ý trên sách</strong> (1 câu sai + 8 câu từng sửa).
+            </div>
+            <button type="button" class="util-btn" style="min-height:36px; padding:4px 12px;" onclick="clearCustomIds()">
+              Hiện toàn bộ 161 câu
+            </button>
+          </div>
+        `;
+      }
+
+      // Render Phần I
+      if (state.activeTab === "part1" || state.activeTab === "full") {
+        const p1List = getFilteredP1Questions();
+        if (p1List.length === 0 && state.activeTab === "part1") {
+          html += `
+            <div class="q-card" style="text-align:center; padding:28px 16px;">
+              <div style="font-size:28px; margin-bottom:6px;">🎉</div>
+              <div style="font-weight:800; font-size:16px; margin-bottom:4px;">Không có câu hỏi nào trong mục này!</div>
+              <div style="font-size:13.5px; color:var(--text-muted); margin-bottom:14px;">Bạn đã làm đúng hết hoặc chưa có câu sai nào được ghi nhận.</div>
+              <button type="button" class="util-btn active-indigo" onclick="resetFilters()">Xem tất cả câu hỏi</button>
+            </div>
+          `;
+        } else {
+          p1List.forEach(q => {
+            displayCounter++;
+            const picked = state.answersP1[q.id];
+            const isAnswered = picked !== undefined;
+            const isCorrect = isAnswered && picked === q.ans;
+
+            let cardClass = "q-card";
+            let statusBadge = "";
+            if (showResult && isAnswered) {
+              cardClass += isCorrect ? " card-correct" : " card-wrong";
+              statusBadge = isCorrect
+                ? '<span class="badge-status st-correct">✓ Chính xác</span>'
+                : `<span class="badge-status st-wrong">✕ Sai (Đáp án ${q.ans})</span>`;
+            }
+
+            const levelText = q.level === "NB" ? "Nhận biết" : (q.level === "TH" ? "Thông hiểu" : q.level);
+            const diagramHTML = q.diagram ? getNetworkDiagramSVG(q.diagram) : "";
+
+            const optsHTML = ["A", "B", "C", "D"].map(key => {
+              let optClass = "opt-btn";
+              if (showResult && isAnswered) {
+                if (key === q.ans) optClass += " is-correct";
+                else if (key === picked) optClass += " is-wrong";
+              } else if (picked === key) {
+                optClass += " is-selected";
+              }
+              return `
+                <button type="button" class="${optClass}" onclick="selectP1Option(${q.id}, '${key}')">
+                  <span class="opt-key">${key}</span>
+                  <span class="opt-content">${formatRichHTML(q.options[key])}</span>
+                </button>
+              `;
+            }).join("");
+
+            let explainHTML = "";
+            if (showResult && isAnswered) {
+              const expClass = isCorrect ? "explain-box exp-correct" : "explain-box exp-wrong";
+              const noteHTML = q.bookNote
+                ? `<div style="margin-top:4px; font-size:12.5px; color:#b45309; font-weight:700;">📌 Ghi chú sách: ${escapeHTML(q.bookNote)}</div>`
+                : "";
+              explainHTML = `
+                <div class="${expClass}">
+                  <span class="explain-title">💡 Giải thích (Đáp án đúng: ${q.ans}):</span>
+                  <span>${formatRichHTML(q.explanation)}</span>
+                  ${noteHTML}
+                </div>
+              `;
+            }
+
+            html += `
+              <article id="qcard-p1-${q.id}" class="${cardClass}">
+                <div class="q-meta-row">
+                  <div class="q-badges">
+                    <span class="badge-num">Câu ${displayCounter}</span>
+                    <span class="badge-lesson">${escapeHTML(q.lessonLabel)} • ${escapeHTML(q.qNum)}</span>
+                    <span class="badge-level lvl-${q.level}">${levelText}</span>
+                  </div>
+                  ${statusBadge}
+                </div>
+                <div class="q-text">${formatRichHTML(q.question)}</div>
+                ${diagramHTML}
+                <div class="options-list">${optsHTML}</div>
+                ${explainHTML}
+              </article>
+            `;
+          });
+        }
+      }
+
+      // Render Phần II (Đúng / Sai)
+      if (state.activeTab === "part2" || state.activeTab === "full") {
+        const p2List = getFilteredP2Questions();
+        if (state.activeTab === "full" && p2List.length > 0) {
+          html += `
+            <div style="background:#eef2ff; border:1px solid #c7d2fe; border-radius:14px; padding:12px 14px; font-weight:800; color:#3730a3; font-size:14.5px;">
+              PHẦN II. CÂU TRẮC NGHIỆM ĐÚNG / SAI (2 CÂU — 8 Ý)
+            </div>
+          `;
+        }
+
+        if (p2List.length === 0 && state.activeTab === "part2") {
+          html += `
+            <div class="q-card" style="text-align:center; padding:28px 16px;">
+              <div style="font-size:28px; margin-bottom:6px;">🎉</div>
+              <div style="font-weight:800; font-size:16px; margin-bottom:4px;">Không có ý Đúng/Sai nào làm sai!</div>
+              <button type="button" class="util-btn active-indigo" style="margin-top:10px;" onclick="toggleOnlyWrong()">Hiện lại toàn bộ Phần II</button>
+            </div>
+          `;
+        } else {
+          p2List.forEach((q, idx) => {
+            const ansObj = state.answersP2[q.id] || {};
+            let correctCount = 0;
+            let answeredCount = 0;
+
+            q.items.forEach(it => {
+              if (ansObj[it.key] !== undefined) {
+                answeredCount++;
+                if (ansObj[it.key] === it.ans) correctCount++;
+              }
+            });
+
+            const scoreBadge = (showResult && answeredCount > 0)
+              ? `<span class="badge-status st-correct">Đúng ${correctCount}/4 ý (+${calcPart2ItemScore(correctCount).toFixed(2)}đ)</span>`
+              : "";
+
+            const itemsHTML = q.items.map(it => {
+              const userVal = ansObj[it.key];
+              const hasPicked = userVal !== undefined;
+              const isRight = hasPicked && userVal === it.ans;
+
+              let itemClass = "tf-item";
+              if (showResult && hasPicked) {
+                itemClass += isRight ? " tf-correct" : " tf-wrong";
+              }
+
+              let btnTrueClass = "tf-choice";
+              let btnFalseClass = "tf-choice";
+
+              if (showResult && hasPicked) {
+                if (it.ans === true) btnTrueClass += " graded-correct";
+                else if (userVal === true) btnTrueClass += " graded-wrong";
+
+                if (it.ans === false) btnFalseClass += " graded-correct";
+                else if (userVal === false) btnFalseClass += " graded-wrong";
+              } else {
+                if (userVal === true) btnTrueClass += " selected-true";
+                if (userVal === false) btnFalseClass += " selected-false";
+              }
+
+              const expHTML = (showResult && hasPicked)
+                ? `<div class="explain-box ${isRight ? 'exp-correct' : 'exp-wrong'}" style="margin-top:9px; padding:8px 11px;">
+                    ${formatRichHTML(it.explain)}
+                   </div>`
+                : "";
+
+              return `
+                <div class="${itemClass}">
+                  <div class="tf-statement">
+                    <strong>${it.key})</strong> ${formatRichHTML(it.text)}
+                  </div>
+                  <div class="tf-btn-group">
+                    <button type="button" class="${btnTrueClass}" onclick="selectP2Choice('${q.id}', '${it.key}', true)">
+                      ĐÚNG
+                    </button>
+                    <button type="button" class="${btnFalseClass}" onclick="selectP2Choice('${q.id}', '${it.key}', false)">
+                      SAI
+                    </button>
+                  </div>
+                  ${expHTML}
+                </div>
+              `;
+            }).join("");
+
+            html += `
+              <article id="qcard-p2-${q.id}" class="q-card">
+                <div class="q-meta-row">
+                  <div class="q-badges">
+                    <span class="badge-num">Phần II • ${q.qNum}</span>
+                    <span class="badge-lesson">${escapeHTML(q.lessonLabel)}</span>
+                  </div>
+                  ${scoreBadge}
+                </div>
+                <div class="passage-box">${formatRichHTML(q.passage)}</div>
+                <div>${itemsHTML}</div>
+              </article>
+            `;
+          });
+        }
+      }
+
+      container.innerHTML = html;
+      renderNavGrids();
+    }
+
+    function renderNavGrids() {
+      const items = getCurrentItemsForNav();
+      const showResult = (state.mode === "practice") || (state.mode === "exam" && state.examSubmitted);
+      const answeredTotal = items.filter(it => it.answered).length;
+
+      document.getElementById("headerProgress").textContent = `${answeredTotal}/${items.length}`;
+      document.getElementById("bottomBarLabel").textContent = `Bảng câu (${answeredTotal}/${items.length})`;
+
+      const nextBtn = document.getElementById("bottomBarNextBtn");
+      const nextText = document.getElementById("bottomBarNextText");
+      if (state.mode === "exam" && !state.examSubmitted && items.length > 0 && state.currentIndex >= items.length - 1) {
+        nextBtn.className = "b-btn submit";
+        nextText.textContent = "Nộp bài ✓";
+      } else {
+        nextBtn.className = "b-btn primary";
+        nextText.textContent = "Tiếp →";
+      }
+
+      const gridHTML = `<div class="nav-grid">` + items.map((it, idx) => {
+        let cls = "nav-cell";
+        if (showResult && it.answered) {
+          cls += it.isCorrect ? " correct" : " wrong";
+        } else if (it.answered) {
+          cls += " answered";
+        }
+        return `<button type="button" class="${cls}" onclick="jumpToQuestion(${idx}, '${it.domId}')">${it.label}</button>`;
+      }).join("") + `</div>`;
+
+      document.getElementById("desktopNavBody").innerHTML = gridHTML;
+      document.getElementById("mobileNavBody").innerHTML = gridHTML;
+    }
+
+    // =========================================================================
+    // 12. ĐIỀU HƯỚNG CÂU HỎI & BOTTOM SHEET DRAWER
+    // =========================================================================
+    function jumpToQuestion(idx, domId) {
+      state.currentIndex = idx;
+      closeDrawer();
+      const el = document.getElementById(domId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      renderNavGrids();
+    }
+
+    function navigatePrev() {
+      const items = getCurrentItemsForNav();
+      if (items.length === 0) return;
+      state.currentIndex = Math.max(0, state.currentIndex - 1);
+      jumpToQuestion(state.currentIndex, items[state.currentIndex].domId);
+    }
+
+    function navigateNext() {
+      const items = getCurrentItemsForNav();
+      if (items.length === 0) return;
+      if (state.mode === "exam" && !state.examSubmitted && state.currentIndex >= items.length - 1) {
+        submitExam(false);
+        return;
+      }
+      state.currentIndex = Math.min(items.length - 1, state.currentIndex + 1);
+      jumpToQuestion(state.currentIndex, items[state.currentIndex].domId);
+    }
+
+    function openDrawer() {
+      document.getElementById("drawerOverlay").classList.add("show");
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerOverlay").classList.remove("show");
+    }
+
+    // =========================================================================
+    // 13. TAB 4: ĐỐI CHIẾU BÀI LÀM TRÊN 16 TRANG SÁCH (168 / 169 Ý)
+    // =========================================================================
+    function renderReviewTables() {
+      // 1. Render câu sai duy nhất (Bài 6D - NB - Câu 4, id = 42)
+      const wrongQ = PART1_QUESTIONS.find(q => q.bookAnswer !== undefined);
+      if (wrongQ) {
+        document.getElementById("wrongBookCard").innerHTML = `
+          <div class="wrong-highlight-card">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:6px;">
+              <strong style="color:#9f1239; font-size:14px;">❌ 1 CÂU KHOANH NHẦM TRÊN SÁCH: ${escapeHTML(wrongQ.lessonLabel)} • Nhận biết • ${escapeHTML(wrongQ.qNum)}</strong>
+              <span class="badge-status st-wrong">Sách chọn ${wrongQ.bookAnswer} → Đúng là ${wrongQ.ans}</span>
+            </div>
+            <div style="font-size:14px; font-weight:700; color:#0f172a; margin-bottom:6px;">${formatRichHTML(wrongQ.question)}</div>
+            <div style="font-size:13px; color:#881337; margin-bottom:4px;">• Phương án trên sách tô vàng (<strong>${wrongQ.bookAnswer}</strong>): ${formatRichHTML(wrongQ.options[wrongQ.bookAnswer])}</div>
+            <div style="font-size:13px; color:#065f46; font-weight:700; margin-bottom:6px;">• Phương án chuẩn xác (<strong>${wrongQ.ans}</strong>): ${formatRichHTML(wrongQ.options[wrongQ.ans])}</div>
+            <div style="font-size:13px; color:#334155;">💡 ${formatRichHTML(wrongQ.explanation)}</div>
+          </div>
+        `;
+      }
+
+      // 2. Render 8 câu từng gạch sửa lại đúng trên sách
+      const editedList = PART1_QUESTIONS.filter(q => q.editedOnBook);
+      document.getElementById("editedQuestionsList").innerHTML = `
+        <div style="font-weight:800; font-size:14px; color:#92400e; margin-bottom:8px;">
+          ⚠️ 8 câu trên sách từng phân vân (gạch đáp án cũ và khoanh lại chuẩn):
+        </div>
+      ` + editedList.map((q, i) => `
+        <div class="edited-card">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; margin-bottom:4px;">
+            <strong style="color:#92400e; font-size:13.5px;">#${i + 1}. ${escapeHTML(q.lessonLabel)} (${q.level}) — ${escapeHTML(q.qNum)}</strong>
+            <span class="badge-status st-correct">Đã sửa chuẩn: ${q.ans}</span>
+          </div>
+          <div style="font-size:13.5px; font-weight:600; color:#0f172a; margin-bottom:4px;">${formatRichHTML(q.question)}</div>
+          <div style="font-size:12.5px; color:#b45309; font-weight:700;">📌 ${escapeHTML(q.bookNote)}</div>
+        </div>
+      `).join("");
+
+      // 3. Bảng toàn bộ 161 câu Phần I + 2 câu Phần II
+      const onlyFlagged = document.getElementById("chkOnlyFlagged").checked;
+      let tbodyHTML = "";
+
+      PART1_QUESTIONS.forEach((q, idx) => {
+        const isWrong = q.bookAnswer !== undefined;
+        const isEdited = !!q.editedOnBook;
+        if (onlyFlagged && !isWrong && !isEdited) return;
+
+        const bookChoice = isWrong ? q.bookAnswer : q.ans;
+        const rowCls = isWrong ? "row-wrong" : (isEdited ? "row-edited" : "");
+        const stBadge = isWrong
+          ? '<span class="badge-status st-wrong">Khoanh nhầm</span>'
+          : (isEdited
+            ? '<span class="badge-status" style="background:#fef3c7; color:#92400e; border:1px solid #fcd34d;">Sửa lại đúng</span>'
+            : '<span class="badge-status st-correct">✓ Đúng</span>');
+
+        tbodyHTML += `
+          <tr class="${rowCls}" style="cursor:pointer;" onclick="inspectQuestionModal(${q.id})">
+            <td><strong>${idx + 1}</strong></td>
+            <td>${escapeHTML(q.lessonLabel)} (${q.level})<br><small style="color:#64748b;">${escapeHTML(q.qNum)}</small></td>
+            <td><strong style="color:${isWrong ? '#e11d48' : '#0f172a'};">${bookChoice}</strong></td>
+            <td><strong style="color:#059669;">${q.ans}</strong></td>
+            <td>${stBadge}</td>
+          </tr>
+        `;
+      });
+
+      // Thêm 2 câu Phần II vào cuối bảng
+      PART2_QUESTIONS.forEach((q, qIdx) => {
+        if (onlyFlagged) return;
+        const summary = q.items.map(it => `${it.key}-${it.ans ? 'Đ' : 'S'}`).join(', ');
+        tbodyHTML += `
+          <tr style="background:#f8fafc;">
+            <td><strong>II.${qIdx + 1}</strong></td>
+            <td>${escapeHTML(q.lessonLabel)}<br><small style="color:#64748b;">Đúng / Sai (4 ý)</small></td>
+            <td><strong>${summary}</strong></td>
+            <td><strong style="color:#059669;">${summary}</strong></td>
+            <td><span class="badge-status st-correct">✓ Đúng 4/4</span></td>
+          </tr>
+        `;
+      });
+
+      document.getElementById("reviewTableBody").innerHTML = tbodyHTML;
+    }
+
+    function inspectQuestionModal(qId) {
+      const q = PART1_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+      const isWrong = q.bookAnswer !== undefined;
+      const opts = ["A", "B", "C", "D"].map(k => {
+        const isAns = k === q.ans;
+        const isBookErr = isWrong && k === q.bookAnswer;
+        const bg = isAns ? "#ecfdf5" : (isBookErr ? "#fff1f2" : "#f8fafc");
+        const bd = isAns ? "#10b981" : (isBookErr ? "#f43f5e" : "#e2e8f0");
+        return `<div style="padding:8px 10px; border-radius:9px; border:1.5px solid ${bd}; background:${bg}; margin-bottom:6px; font-size:13.5px;">
+          <strong>${k}.</strong> ${formatRichHTML(q.options[k])} ${isAns ? '<strong style="color:#059669;">(Đáp án chuẩn)</strong>' : (isBookErr ? '<strong style="color:#e11d48;">(Sách khoanh nhầm)</strong>' : '')}
+        </div>`;
+      }).join("");
+
+      openModal(
+        `${q.lessonLabel} (${q.level}) • ${q.qNum}`,
+        `<div style="font-weight:700; color:#0f172a; margin-bottom:10px;">${formatRichHTML(q.question)}</div>
+         ${q.diagram ? getNetworkDiagramSVG(q.diagram) : ''}
+         ${opts}
+         <div class="explain-box exp-correct" style="margin-top:8px;">
+           <span class="explain-title">💡 Giải thích:</span>
+           <span>${formatRichHTML(q.explanation)}</span>
+         </div>`,
+        `<button type="button" class="util-btn active-indigo" onclick="closeModal()">Đã hiểu</button>`
+      );
+    }
+
+    function practiceBookNoteQuestions() {
+      const flaggedIds = PART1_QUESTIONS
+        .filter(q => q.bookAnswer !== undefined || q.editedOnBook)
+        .map(q => q.id);
+
+      flaggedIds.forEach(id => {
+        delete state.answersP1[id];
+      });
+      saveState();
+
+      state.customIds = flaggedIds;
+      state.onlyWrong = false;
+      updateOnlyWrongUI();
+      if (state.mode === "exam") setMode("practice");
+      switchTab("part1");
+      showToast("Đã lọc 9 câu cần lưu ý (1 sai + 8 từng sửa) để bạn luyện lại!");
+    }
+
+    function clearCustomIds() {
+      state.customIds = null;
+      updateFilterPillsUI();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 14. RESET, MODAL & TOAST HELPERS
+    // =========================================================================
+    function confirmReset() {
+      openModal(
+        "Xác nhận làm lại từ đầu",
+        "Bạn có chắc muốn xóa toàn bộ đáp án đã chọn để làm lại từ đầu không?",
+        `<button type="button" class="util-btn" onclick="closeModal()">Hủy</button>
+         <button type="button" class="util-btn danger" onclick="resetCurrentQuiz(); closeModal();">Xóa & Làm lại</button>`
+      );
+    }
+
+    function resetCurrentQuiz() {
+      state.answersP1 = {};
+      state.answersP2 = {};
+      state.examSubmitted = false;
+      state.onlyWrong = false;
+      state.customIds = null;
+      state.currentIndex = 0;
+      safeStorage.removeItem(STORAGE_KEY);
+      updateOnlyWrongUI();
+      updateFilterPillsUI();
+
+      document.getElementById("scoreSummaryCard").classList.remove("show");
+      if (state.mode === "exam") {
+        state.examSecondsLeft = 50 * 60;
+        state.examElapsed = 0;
+        document.getElementById("btnSubmitExam").classList.remove("hidden");
+        document.getElementById("examStatusText").innerHTML =
+          'Đang ở chế độ <strong>Thi thử (50 phút)</strong>. Đáp án được ẩn cho đến khi bạn bấm Nộp bài.';
+        startTimer();
+      }
+      renderAll();
+      showToast("Đã làm mới toàn bộ bài làm!");
+    }
+
+    function resetFilters() {
+      state.lessonFilter = "all";
+      state.levelFilter = "all";
+      state.onlyWrong = false;
+      state.customIds = null;
+      updateOnlyWrongUI();
+      updateFilterPillsUI();
+      renderAll();
+    }
+
+    function practiceCurrentWrong() {
+      state.onlyWrong = true;
+      updateOnlyWrongUI();
+      if (state.mode === "exam") {
+        setMode("practice");
+      } else {
+        renderAll();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openModal(title, bodyHTML, actionsHTML) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = bodyHTML;
+      document.getElementById("modalActions").innerHTML = actionsHTML || "";
+      document.getElementById("customModal").classList.add("show");
+    }
+
+    function closeModal() {
+      document.getElementById("customModal").classList.remove("show");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.remove("show");
+      }, 2800);
+    }
+
+    // =========================================================================
+    // 15. KHỞI TẠO ỨNG DỤNG AN TOÀN TRÊN MỌI TRÌNH DUYỆT DI ĐỘNG
+    // =========================================================================
+    function initTinApp() {
+      try {
+        loadSavedState();
+        updateFilterPillsUI();
+        renderAll();
+      } catch (err) {
+        var box = document.getElementById("questionsContainer");
+        if (box) {
+          box.innerHTML = '<div class="q-card" style="color:#be123c;font-weight:700;">Lỗi khởi tạo giao diện: ' + String(err) + '</div>';
+        }
+      }
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initTinApp);
+    } else {
+      initTinApp();
+    }
+  </script>
+</body>
+</html>
